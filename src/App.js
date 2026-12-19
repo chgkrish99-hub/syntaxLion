@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import FacebookIcon from "./icons/facebook-light-icon.svg";
 import LinkedinIcon from "./icons/linkedin.jpg";
@@ -56,46 +56,46 @@ function Icon({ name, className = "w-5 h-5" }) {
 
 const SERVICES = [
   {
-    icon: "code",
-    tone: "bg-blue-50 text-brand-blue",
-    title: "Website Development",
-    desc: "Fast, accessible websites, landing pages and headless e-commerce storefronts built to rank well and convert visitors into customers.",
-    tags: ["NEXT.JS", "REACT"],
-  },
-  {
     icon: "layers",
-    tone: "bg-sky-50 text-brand-sky",
-    title: "SaaS Product Engineering",
-    desc: "Multi-tenant subscription platforms, admin consoles, secure data layers and APIs designed to scale with your user base.",
-    tags: ["NODE", "AWS", "SERVERLESS"],
+    tone: "bg-blue-50 text-brand-blue",
+    title: "Salesforce Implementation",
+    desc: "Sales Cloud and Service Cloud set-up, configuration and roll-out, designed around how your sales and service teams actually work.",
+    tags: ["SALES CLOUD", "SERVICE CLOUD"],
   },
   {
-    icon: "sparkles",
-    tone: "bg-orange-50 text-brand-orange",
-    title: "AI Tools & Agents",
-    desc: "Custom LLM assistants, retrieval-augmented search over your own documents and agents that take real actions inside your tools.",
-    tags: ["LLM", "RAG", "AGENTS"],
+    icon: "code",
+    tone: "bg-sky-50 text-brand-sky",
+    title: "Salesforce Development & Integration",
+    desc: "Apex and Lightning Web Components, API integrations with your ERP and other systems, and clean, validated data migration.",
+    tags: ["APEX", "LWC", "APIs"],
+  },
+  {
+    icon: "server",
+    tone: "bg-emerald-50 text-emerald-600",
+    title: "ServiceNow ITSM & ITOM",
+    desc: "Incident, problem, change and request management, CMDB and discovery, configured to best practice for reliable IT operations.",
+    tags: ["ITSM", "ITOM", "CMDB"],
   },
   {
     icon: "workflow",
     tone: "bg-indigo-50 text-brand-navy",
-    title: "AI Workflows & CRM",
-    desc: "Lead routing, ERP and CRM sync, scheduling and reporting automations that remove repetitive manual data entry.",
-    tags: ["AUTOMATION", "CRM"],
+    title: "ServiceNow Apps & Automation",
+    desc: "Custom applications, Flow Designer and Integration Hub automations and self-service portals that remove manual IT and HR work.",
+    tags: ["APP ENGINE", "FLOWS", "PORTALS"],
   },
   {
-    icon: "chat",
-    tone: "bg-emerald-50 text-emerald-600",
-    title: "WhatsApp Automations",
-    desc: "Conversational support flows, order and booking notifications, and lead capture bots on the WhatsApp Business API.",
-    tags: ["API INTEGRATION"],
-  },
-  {
-    icon: "target",
+    icon: "shield",
     tone: "bg-rose-50 text-rose-500",
-    title: "Branding & Growth",
-    desc: "UI/UX and brand systems, conversion-rate optimisation and performance marketing set-ups that grow measurable results.",
-    tags: ["GROWTH", "UI/UX"],
+    title: "Cyber Security Services",
+    desc: "Security assessments, penetration testing, identity and access management (SSO / MFA) and compliance readiness for your platforms.",
+    tags: ["VAPT", "IAM", "COMPLIANCE"],
+  },
+  {
+    icon: "sparkles",
+    tone: "bg-orange-50 text-brand-orange",
+    title: "Generative AI & AI Agents",
+    desc: "Salesforce Agentforce, ServiceNow Now Assist and custom LLM agents that answer, triage and act inside your business tools.",
+    tags: ["AGENTFORCE", "NOW ASSIST", "LLM"],
   },
 ];
 
@@ -129,126 +129,137 @@ const ECOSYSTEM = [
 ];
 
 const PROCESS = [
-  { icon: "search", title: "Stage 01: Discovery & Audit", desc: "We map your goals, current tools and workflow bottlenecks, then agree a clear scope and blueprint." },
-  { icon: "pen", title: "Stage 02: Prototype & Design", desc: "Wireframes and high-fidelity designs you can click through and approve before a line of production code." },
-  { icon: "code", title: "Stage 03: Build & AI Layering", desc: "We develop on React / Next.js and serverless cloud, and integrate LLMs, APIs and automations." },
-  { icon: "rocket", title: "Stage 04: QA & Launch", desc: "Performance, mobile and security testing, followed by a monitored launch and scaling plan." },
-  { icon: "sparkles", title: "AI-First Architecture", desc: "AI is designed into the product from day one — vector stores, retrieval and agent routing, not a bolted-on chatbot." },
-  { icon: "shield", title: "Security by Default", desc: "OAuth2 standards, end-to-end encryption and routine security reviews are part of every engagement." },
+  { icon: "search", title: "Stage 01: Discovery & Assessment", desc: "We review your current Salesforce, ServiceNow and security set-up, map your processes and agree a clear scope." },
+  { icon: "pen", title: "Stage 02: Solution Design", desc: "A platform design covering data model, workflows, integrations, security controls and where AI adds value." },
+  { icon: "code", title: "Stage 03: Build & Configure", desc: "Configuration first, custom code where it is needed, with AI agents and integrations added in short sprints." },
+  { icon: "rocket", title: "Stage 04: Test, Launch & Support", desc: "User acceptance and security testing, training for your teams, a smooth go-live and ongoing support." },
+  { icon: "sparkles", title: "AI Built In", desc: "We use Agentforce, Now Assist and custom LLM agents to automate real work, not just add a chatbot." },
+  { icon: "shield", title: "Security by Default", desc: "Access controls, encryption and security reviews are part of every Salesforce and ServiceNow project." },
 ];
 
-const ARCHITECTURES = [
-  { id: "web", title: "Web / E-Commerce Dev", sub: "Premium UX & Scale", base: [5000, 9000], timeline: "3 - 5 Weeks" },
-  { id: "saas", title: "Custom SaaS Platform", sub: "Multi-Tenant Dashboard", base: [15000, 25000], timeline: "8 - 12 Weeks" },
-  { id: "ai", title: "AI Agents & Workflow Automation", sub: "Complex Automated Pipelines", base: [8000, 15000], timeline: "4 - 6 Weeks" },
-  { id: "mobile", title: "Mobile Application", sub: "iOS & Android Frameworks", base: [15000, 28000], timeline: "6 - 10 Weeks" },
-];
-
-const ADDONS = [
-  { id: "chatbot", title: "Autonomous LLM Chatbot Integration", desc: "Smart RAG customer assistant answering custom knowledge documents", price: 2500 },
-  { id: "whatsapp", title: "WhatsApp API Bot Flow", desc: "Complete automated client acquisition and notifications via WhatsApp API", price: 3500 },
-  { id: "crm", title: "Advanced CRM/ERP Dynamic Syncing", desc: "Automate lead data pushing and financial records synchronization", price: 2000 },
-];
-
-const SCALE_LEVELS = [
-  { label: "Startup / MVP", mult: 1 },
-  { label: "Mid-Market", mult: 1.25 },
-  { label: "Enterprise", mult: 1.6 },
+const ENGAGEMENTS = [
+  {
+    icon: "rocket",
+    title: "Implementation Project",
+    desc: "A fixed-scope project to roll out or upgrade Salesforce, ServiceNow, a security programme or an AI agent.",
+    points: ["Clear scope and timeline", "Design, build, test and launch", "Training and handover"],
+  },
+  {
+    icon: "users",
+    title: "Dedicated Team",
+    desc: "Experienced consultants and developers who work as an extension of your own team.",
+    points: ["Flexible team size", "Salesforce, ServiceNow & AI skills", "Works in your tools and sprints"],
+    featured: true,
+  },
+  {
+    icon: "clock",
+    title: "Managed Support",
+    desc: "Ongoing administration, enhancements and monitoring to keep your platforms healthy and secure.",
+    points: ["Admin and user support", "Regular enhancements", "Security and health checks"],
+  },
 ];
 
 const AUTOMATION_FLOWS = {
-  whatsapp: {
-    tabLabel: "WhatsApp Flow",
+  salesforce: {
+    tabLabel: "Salesforce Lead Flow",
     steps: [
-      { icon: "chat", color: "text-emerald-600 bg-emerald-50", title: "WhatsApp Lead Inbound", sub: "User asks for pricing info" },
-      { icon: "sparkles", color: "text-brand-orange bg-orange-50", title: "AI Processing Hub", sub: "Classifies intent & extracts details" },
-      { icon: "bolt", color: "text-brand-blue bg-blue-50", title: "Automated Answer", sub: "Sends a tailored catalogue" },
-      { icon: "server", color: "text-brand-navy bg-indigo-50", title: "CRM Updated", sub: "Logs the lead & schedules follow-up" },
+      { icon: "mail", color: "text-emerald-600 bg-emerald-50", title: "Lead Captured", sub: "Web form creates a Salesforce lead" },
+      { icon: "sparkles", color: "text-brand-orange bg-orange-50", title: "AI Qualification", sub: "AI agent scores and enriches the lead" },
+      { icon: "layers", color: "text-brand-blue bg-blue-50", title: "Opportunity Created", sub: "Routed to the right sales rep" },
+      { icon: "clock", color: "text-brand-navy bg-indigo-50", title: "Follow-Up Scheduled", sub: "Task and email sequence set" },
     ],
   },
-  crm: {
-    tabLabel: "CRM Funnel",
+  servicenow: {
+    tabLabel: "ServiceNow Incident Flow",
     steps: [
-      { icon: "mail", color: "text-emerald-600 bg-emerald-50", title: "Lead Captured", sub: "Form or ad submission synced instantly" },
-      { icon: "sparkles", color: "text-brand-orange bg-orange-50", title: "AI Qualification", sub: "Scores and segments the lead" },
-      { icon: "layers", color: "text-brand-blue bg-blue-50", title: "CRM Record Created", sub: "Pushes contact & deal stage to CRM" },
-      { icon: "clock", color: "text-brand-navy bg-indigo-50", title: "Follow-Up Scheduled", sub: "Assigns a rep & sets a reminder" },
+      { icon: "chat", color: "text-emerald-600 bg-emerald-50", title: "Issue Reported", sub: "Employee raises it in the portal or chat" },
+      { icon: "sparkles", color: "text-brand-orange bg-orange-50", title: "AI Triage", sub: "Classifies and suggests a fix" },
+      { icon: "server", color: "text-brand-blue bg-blue-50", title: "Auto-Assigned", sub: "Routed to the right support group" },
+      { icon: "check", color: "text-brand-navy bg-indigo-50", title: "Resolved", sub: "Closed and knowledge base updated" },
     ],
   },
 };
 
+// Example engagements — replace with your own case studies.
 const PROJECTS = [
   {
-    tags: ["FINTECH", "SAAS"],
-    year: "Launched 2025",
-    name: "FinTech Core AI Platform",
-    sub: "Multi-tenant automated financial advisor console",
-    title: "AlphaAdvisor SaaS",
-    desc: "Custom RAG models over large financial data streams cut manual advisory report cycles from 4 hours to about 90 seconds.",
-    icon: "chart",
+    tags: ["SALESFORCE", "AI"],
+    name: "Service Cloud with AI Agents",
+    sub: "Financial services · Customer support",
+    title: "Faster, Smarter Customer Service",
+    desc: "Service Cloud roll-out with an AI agent that answers common questions and hands complex cases to the right team with full context.",
+    icon: "layers",
   },
   {
-    tags: ["AUTOMATION", "CRM"],
-    year: "Launched 2026",
-    name: "Omnichannel WhatsApp Agent",
-    sub: "AI-powered real estate automation engine",
-    title: "ApexRent CRM Automations",
-    desc: "Automated lead capture, property matching and WhatsApp booking — over 14,000 scheduled visits without adding support staff.",
-    icon: "chat",
+    tags: ["SERVICENOW", "ITSM"],
+    name: "ServiceNow ITSM Modernisation",
+    sub: "Manufacturing · IT operations",
+    title: "One Portal for Every IT Request",
+    desc: "Moved IT requests from email and spreadsheets into ServiceNow, with automated routing, approvals and a self-service portal.",
+    icon: "server",
+  },
+  {
+    tags: ["CYBER SECURITY"],
+    name: "Platform Security Review",
+    sub: "Healthcare · Compliance",
+    title: "Secure Access Across Platforms",
+    desc: "Security assessment, SSO and MFA roll-out and access clean-up across Salesforce and ServiceNow to support compliance audits.",
+    icon: "shield",
   },
 ];
 
+// Example testimonials — replace with real client feedback before going live.
 const TESTIMONIALS = [
   {
     quote:
-      "Aviskan completely changed how we handle inbound client queries. The WhatsApp AI agent qualifies leads 24/7 and routes warm ones straight to our team. Conversions rose 42% in two months.",
-    initials: "DK",
-    name: "Daniel K.",
-    title: "VP of Growth, ApexRent Ltd",
-    ring: "bg-orange-100 text-brand-orange",
-  },
-  {
-    quote:
-      "The multi-tenant SaaS build was excellent. Clean Next.js patterns and a reliable cloud set-up helped us pass enterprise security reviews on the first attempt.",
-    initials: "SM",
-    name: "Sophia M.",
-    title: "CTO, AlphaAdvisor",
+      "Aviskan set up Service Cloud and an AI agent for our support team. Customers get answers faster, and our agents now spend their time on the cases that matter.",
+    initials: "CS",
+    name: "Customer Support Lead",
+    title: "Financial services company",
     ring: "bg-blue-100 text-brand-blue",
   },
   {
     quote:
-      "Our CRM work used to mean huge spreadsheet migrations. Their automation pipelines now route invoices, trigger Slack updates and push records seamlessly.",
-    initials: "HJ",
-    name: "Harvey J.",
-    title: "Founder, NexaChain Systems",
-    ring: "bg-sky-100 text-brand-sky",
+      "Our IT requests used to live in email. With ServiceNow and automated routing, every request is tracked and our team has full visibility.",
+    initials: "IT",
+    name: "IT Operations Manager",
+    title: "Manufacturing company",
+    ring: "bg-emerald-100 text-emerald-700",
+  },
+  {
+    quote:
+      "The security review was thorough and practical. SSO and MFA across our platforms made our compliance audit far simpler.",
+    initials: "SE",
+    name: "Information Security Head",
+    title: "Healthcare provider",
+    ring: "bg-orange-100 text-brand-orange",
   },
 ];
 
 const FAQS = [
   {
-    q: "What exactly is an \u201cAI-First\u201d architecture?",
-    a: "Instead of adding a third-party chatbot to a template site, we design the product around AI from the start: vector storage, retrieval-augmented generation (RAG), LLM agent routing and asynchronous pipelines built into the application itself.",
+    q: "Which Salesforce products do you work with?",
+    a: "We mainly work with Sales Cloud, Service Cloud and Experience Cloud, plus custom development with Apex and Lightning Web Components and integrations with your other systems.",
   },
   {
-    q: "Do you build generative AI agents for our own tools?",
-    a: "Yes. We build copilots and multi-agent workflows that can read your documents, call your APIs and take actions in tools such as your CRM, helpdesk or ERP, with guardrails, logging and human approval where needed.",
+    q: "What ServiceNow modules do you implement?",
+    a: "IT Service Management (incident, problem, change and request), IT Operations Management, CMDB, service portals and custom applications built on the ServiceNow platform.",
   },
   {
-    q: "How do you guarantee scalability during traffic spikes?",
-    a: "We design around serverless functions on AWS, decoupled databases and caching, so your platform can absorb traffic spikes without slowing down.",
+    q: "What cyber security services do you offer?",
+    a: "Security assessments, vulnerability assessment and penetration testing (VAPT), identity and access management such as SSO and MFA, and support for compliance audits.",
   },
   {
-    q: "Can you integrate with our existing CRM/ERP systems?",
-    a: "Yes. We build secure API middleware that maps and syncs data between modern AI services and systems such as Salesforce, HubSpot, SAP or legacy SQL databases, with encryption end to end.",
+    q: "How can generative AI help on Salesforce and ServiceNow?",
+    a: "AI agents can answer customer and employee questions, summarise cases, triage incidents and draft replies. We work with Salesforce Agentforce, ServiceNow Now Assist and custom LLM agents, with guardrails and human approval where needed.",
   },
   {
-    q: "How does the pricing estimator work?",
-    a: "Choose the core project type, add the integrations you need and set the expected scale. The estimator gives a transparent cost range and timeline that we then confirm after a short discovery call.",
+    q: "How do you price a project?",
+    a: "After a short discovery call we agree the scope and send a clear proposal. You can choose a fixed-scope project, a dedicated team or a managed support plan.",
   },
   {
-    q: "What post-launch support do you provide?",
-    a: "Every engagement includes 30 days of maintenance covering bug fixes, security patches and minor adjustments, with retainer plans available for ongoing support.",
+    q: "Do you provide support after go-live?",
+    a: "Yes. Every project includes a support period after launch, and our managed support plans cover ongoing administration, enhancements and health checks.",
   },
 ];
 
@@ -256,7 +267,7 @@ const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "Ecosystem", href: "#ecosystem" },
   { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Engagement", href: "#engagement" },
   { label: "Projects", href: "#projects" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact Us", href: "#contact" },
@@ -379,9 +390,9 @@ function Navbar() {
 --------------------------------------------- */
 
 const HIGHLIGHTS = [
-  { icon: "sparkles", title: "AI-Powered Solutions", desc: "Generative AI, agents and automation designed into every product we ship." },
-  { icon: "bolt", title: "Premium, Fast Codebase", desc: "Clean React, Next.js and Node architectures optimised for speed and scale." },
-  { icon: "shield", title: "Secure & Supported", desc: "Security-first engineering with a 30-day maintenance guarantee after launch." },
+  { icon: "layers", title: "Salesforce & ServiceNow", desc: "Implementation, development and integration on the platforms your teams use every day." },
+  { icon: "shield", title: "Security-First Delivery", desc: "Assessments, access controls and compliance support built into every engagement." },
+  { icon: "sparkles", title: "Generative AI Ready", desc: "AI agents and copilots that automate support, sales and IT tasks safely." },
 ];
 
 function Hero() {
@@ -395,31 +406,31 @@ function Hero() {
         <Container className="relative pt-20 pb-28 sm:pt-24 sm:pb-36 text-center">
           <span className="inline-flex items-center gap-2 text-xs font-semibold text-sky-200 bg-white/5 border border-white/15 rounded-full px-4 py-1.5 mb-7">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
-            AI, SaaS &amp; Automation Engineering
+            Salesforce · ServiceNow · Cyber Security · AI
           </span>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-6 max-w-4xl mx-auto">
-            Engineering the{" "}
-            <span className="bg-gradient-to-r from-brand-sky to-brand-blue bg-clip-text text-transparent">Future</span>
-            <br className="hidden sm:block" /> with{" "}
-            <span className="text-brand-orange">Intelligent</span> Software
+            Transforming Business with{" "}
+            <span className="bg-gradient-to-r from-brand-sky to-brand-blue bg-clip-text text-transparent">Salesforce</span>,{" "}
+            <span className="bg-gradient-to-r from-brand-sky to-brand-blue bg-clip-text text-transparent">ServiceNow</span> &amp;{" "}
+            <span className="text-brand-orange">AI</span>
           </h1>
 
           <p className="text-lg sm:text-xl font-semibold text-white/90 mb-4">
-            From idea to AI-powered product, under one roof.
+            Platform expertise, security and AI, under one roof.
           </p>
           <p className="text-base text-slate-400 max-w-2xl mx-auto mb-10">
-            Aviskan Technologies builds custom websites, multi-tenant SaaS platforms,
-            generative AI agents and workflow automations that help growing businesses
-            move faster.
+            Aviskan Technologies implements and extends Salesforce and ServiceNow, secures
+            your platforms and adds generative AI agents that take real work off your
+            teams.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <LinkButton href="#contact" className="w-full sm:w-auto">
               Start Your Project <Icon name="arrow" className="w-4 h-4" />
             </LinkButton>
-            <LinkButton href="#pricing" variant="dark" className="w-full sm:w-auto">
-              Estimate Project Cost
+            <LinkButton href="#ecosystem" variant="dark" className="w-full sm:w-auto">
+              Explore Our Ecosystem
             </LinkButton>
           </div>
         </Container>
@@ -454,8 +465,8 @@ function Services() {
     <section id="services" className="py-20 sm:py-24 bg-slate-50">
       <Container>
         <SectionHeader eyebrow="What We Do" title="Our Service Suite">
-          Digital product, AI and automation services for brands that want to grow
-          faster with less manual work.
+          Salesforce, ServiceNow, cyber security and generative AI services that help
+          your teams work faster and more securely.
         </SectionHeader>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -558,139 +569,47 @@ function Process() {
 }
 
 /* ---------------------------------------------
-   Pricing Configurator (interactive)
+   Engagement models (simple)
 --------------------------------------------- */
 
-function PricingConfigurator() {
-  const [archId, setArchId] = useState("mobile");
-  const [addons, setAddons] = useState({ chatbot: true, whatsapp: true, crm: true });
-  const [scaleIdx, setScaleIdx] = useState(0);
-
-  const arch = ARCHITECTURES.find((a) => a.id === archId);
-
-  const { low, high } = useMemo(() => {
-    const addonSum = ADDONS.reduce((sum, a) => (addons[a.id] ? sum + a.price : sum), 0);
-    const mult = SCALE_LEVELS[scaleIdx].mult;
-    return {
-      low: Math.round((arch.base[0] + addonSum) * mult),
-      high: Math.round((arch.base[1] + addonSum) * mult),
-    };
-  }, [arch, addons, scaleIdx]);
-
-  const fmt = (n) => `$${n.toLocaleString()}`;
-
+function Engagement() {
   return (
-    <section id="pricing" className="py-20 sm:py-24 bg-white">
+    <section id="engagement" className="py-20 sm:py-24 bg-white">
       <Container>
-        <SectionHeader eyebrow="Interactive Estimator" title="Estimate Your Project">
-          Pick a project type, add integrations and set your scale to see a
-          transparent cost range and timeline.
+        <SectionHeader eyebrow="Ways to Work With Us" title="Simple Engagement Models">
+          Pick the option that suits you. We&rsquo;ll send a clear proposal after a short call.
         </SectionHeader>
 
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-8">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
-            <h3 className="font-bold text-brand-ink mb-4">1. Select your project type</h3>
-            <div className="grid sm:grid-cols-2 gap-3 mb-8">
-              {ARCHITECTURES.map((a) => (
-                <button
-                  key={a.id}
-                  onClick={() => setArchId(a.id)}
-                  className={`text-left rounded-xl border p-4 transition ${
-                    archId === a.id ? "border-brand-blue bg-blue-50 ring-1 ring-brand-blue/40" : "border-slate-200 bg-white hover:border-slate-300"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`w-4 h-4 rounded-full border-2 flex-shrink-0 ${
-                        archId === a.id ? "border-brand-blue bg-brand-blue shadow-[inset_0_0_0_2px_white]" : "border-slate-300"
-                      }`}
-                    />
-                    <div>
-                      <p className="font-semibold text-sm text-brand-ink">{a.title}</p>
-                      <p className="text-xs text-slate-500">{a.sub}</p>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <h3 className="font-bold text-brand-ink mb-4">2. Add AI integrations</h3>
-            <div className="space-y-3 mb-8">
-              {ADDONS.map((a) => (
-                <label
-                  key={a.id}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 cursor-pointer hover:border-slate-300"
-                >
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="checkbox"
-                      checked={addons[a.id]}
-                      onChange={() => setAddons((p) => ({ ...p, [a.id]: !p[a.id] }))}
-                      className="w-4 h-4 accent-brand-blue"
-                    />
-                    <div>
-                      <p className="font-semibold text-sm text-brand-ink">{a.title}</p>
-                      <p className="text-xs text-slate-500">{a.desc}</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-bold text-brand-orange whitespace-nowrap">+${a.price.toLocaleString()}</span>
-                </label>
-              ))}
-            </div>
-
-            <h3 className="font-bold text-brand-ink mb-2">3. Platform scale</h3>
-            <p className="text-sm text-slate-500 mb-5">
-              Higher scale needs load balancing, caching and distributed databases.
-            </p>
-            <input
-              type="range"
-              min="0"
-              max="2"
-              step="1"
-              value={scaleIdx}
-              onChange={(e) => setScaleIdx(Number(e.target.value))}
-              className="w-full accent-brand-blue mb-3"
-              aria-label="Platform scale"
-            />
-            <div className="flex justify-between text-xs font-semibold text-slate-500">
-              {SCALE_LEVELS.map((s, i) => (
-                <span key={s.label} className={i === scaleIdx ? "text-brand-blue" : ""}>
-                  {s.label}
+        <div className="grid md:grid-cols-3 gap-6">
+          {ENGAGEMENTS.map((e) => (
+            <div
+              key={e.title}
+              className={`relative flex flex-col rounded-2xl border p-7 transition hover:shadow-xl hover:shadow-slate-900/5 ${
+                e.featured ? "border-brand-blue ring-1 ring-brand-blue/30 bg-blue-50/40" : "border-slate-200 bg-white"
+              }`}
+            >
+              {e.featured && (
+                <span className="absolute -top-3 left-7 text-[11px] font-semibold text-white bg-brand-orange rounded-md px-2 py-1">
+                  Most popular
                 </span>
-              ))}
+              )}
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5">
+                <Icon name={e.icon} className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-xl text-brand-ink mb-2">{e.title}</h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-5">{e.desc}</p>
+              <ul className="space-y-2.5 text-sm text-slate-700 mb-7 flex-1">
+                {e.points.map((p) => (
+                  <li key={p} className="flex items-center gap-2">
+                    <Icon name="check" className="w-4 h-4 text-brand-blue shrink-0" /> {p}
+                  </li>
+                ))}
+              </ul>
+              <LinkButton href="#contact" variant={e.featured ? "primary" : "outline"} className="w-full">
+                Request a Quote
+              </LinkButton>
             </div>
-          </div>
-
-          <div className="bg-brand-ink text-white rounded-2xl p-6 sm:p-8 h-fit lg:sticky lg:top-24">
-            <p className="text-xs font-bold tracking-widest text-brand-sky uppercase mb-4">Live Estimate</p>
-            <p className="text-xs text-slate-400 mb-1">Estimated price range</p>
-            <p className="text-3xl sm:text-4xl font-extrabold mb-1">
-              {fmt(low)} <span className="text-slate-500 font-normal">–</span>
-            </p>
-            <p className="text-3xl sm:text-4xl font-extrabold text-brand-orange mb-6">{fmt(high)}</p>
-
-            <div className="space-y-3 text-sm border-t border-white/10 pt-5 mb-6">
-              <div className="flex justify-between gap-4">
-                <span className="text-slate-400">Project type</span>
-                <span className="font-semibold text-right">{arch.title}</span>
-              </div>
-              <div className="flex justify-between gap-4">
-                <span className="text-slate-400">Approx. timeline</span>
-                <span className="font-semibold text-brand-sky">{arch.timeline}</span>
-              </div>
-              <div className="flex justify-between gap-4">
-                <span className="text-slate-400">Maintenance included</span>
-                <span className="font-semibold">30 Days</span>
-              </div>
-            </div>
-
-            <LinkButton href="#contact" className="w-full">
-              Lock In This Estimate <Icon name="arrow" className="w-4 h-4" />
-            </LinkButton>
-            <p className="text-[11px] text-slate-500 text-center mt-3">
-              Estimates are indicative and confirmed after a short discovery call.
-            </p>
-          </div>
+          ))}
         </div>
       </Container>
     </section>
@@ -702,7 +621,7 @@ function PricingConfigurator() {
 --------------------------------------------- */
 
 function VisualizedAutomations() {
-  const [tab, setTab] = useState("whatsapp");
+  const [tab, setTab] = useState("salesforce");
   const [activeStep, setActiveStep] = useState(-1);
   const [simulating, setSimulating] = useState(false);
 
@@ -725,8 +644,8 @@ function VisualizedAutomations() {
     <section id="automations" className="py-20 sm:py-24 bg-slate-50">
       <Container>
         <SectionHeader eyebrow="Live Flow Visualizer" title="See Our Automations in Action">
-          Watch how an AI agent captures, qualifies and syncs business data in real
-          time — without manual hand-offs.
+          Watch how AI agents move a sales lead through Salesforce and resolve an IT
+          incident in ServiceNow — without manual hand-offs.
         </SectionHeader>
 
         <div className="border border-slate-200 rounded-2xl p-5 sm:p-8 bg-white shadow-sm">
@@ -783,7 +702,7 @@ function VisualizedAutomations() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 mt-8 pt-6">
-            <p className="text-sm text-slate-500 text-center sm:text-left">Run the simulation to watch a lead flow through the pipeline.</p>
+            <p className="text-sm text-slate-500 text-center sm:text-left">Run the simulation to watch the flow step by step.</p>
             <Button onClick={handleSimulate} disabled={simulating} className="w-full sm:w-auto">
               {simulating ? "Running…" : "Run Simulation ▶"}
             </Button>
@@ -803,13 +722,13 @@ function Projects() {
     <section id="projects" className="py-20 sm:py-24 bg-white">
       <Container>
         <SectionHeader eyebrow="Selected Work" title="Featured Projects">
-          Recent deployments that delivered measurable savings and growth for our clients.
+          Examples of the Salesforce, ServiceNow, security and AI work we deliver.
         </SectionHeader>
 
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {PROJECTS.map((p) => (
             <div key={p.title} className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl hover:shadow-slate-900/5 transition">
-              <div className="relative bg-gradient-to-br from-brand-navy to-brand-ink text-white p-7 sm:p-8">
+              <div className="relative bg-gradient-to-br from-brand-navy to-brand-ink text-white p-7 sm:p-8 min-h-[136px] flex items-center">
                 <div className="absolute right-6 top-6 w-24 h-24 rounded-full bg-brand-blue/30 blur-2xl" />
                 <div className="relative flex items-center gap-4">
                   <div className="w-12 h-12 rounded-xl bg-white/10 text-brand-sky flex items-center justify-center shrink-0">
@@ -822,10 +741,9 @@ function Projects() {
                 </div>
               </div>
               <div className="p-6 sm:p-7">
-                <div className="flex items-center justify-between text-xs font-bold mb-3">
+                <div className="text-xs font-bold mb-3">
                   <span className="text-brand-blue">{p.tags.join(" · ")}</span>
-                  <span className="text-slate-400">{p.year}</span>
-                </div>
+                                  </div>
                 <h3 className="font-bold text-xl text-brand-ink mb-2">{p.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{p.desc}</p>
               </div>
@@ -845,7 +763,7 @@ function Testimonials() {
   return (
     <section id="testimonials" className="py-20 sm:py-24 bg-slate-50">
       <Container>
-        <SectionHeader eyebrow="Client Stories" title="Trusted by Growing Teams" />
+        <SectionHeader eyebrow="Client Stories" title="What Our Clients Say" />
 
         <div className="grid md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((t) => (
@@ -882,7 +800,7 @@ function FAQ() {
     <section id="faq" className="py-20 sm:py-24 bg-white">
       <div className="max-w-3xl mx-auto px-5 sm:px-6">
         <SectionHeader eyebrow="Questions" title="Frequently Asked Questions">
-          Straight answers about how we work, build and support.
+          Straight answers about our platforms, security and AI work.
         </SectionHeader>
 
         <div className="space-y-3">
@@ -923,7 +841,7 @@ function CtaBand() {
     <section className="bg-gradient-to-r from-brand-navy via-brand-blue to-brand-sky">
       <Container className="py-16 sm:py-20 text-center">
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-          Ready to build something intelligent?
+          Ready to get more from Salesforce, ServiceNow and AI?
         </h2>
         <p className="text-blue-100 max-w-2xl mx-auto mb-8">
           Share your idea and we&rsquo;ll come back with a clear plan, timeline and estimate.
@@ -932,8 +850,8 @@ function CtaBand() {
           <LinkButton href="#contact" variant="white" className="w-full sm:w-auto">
             Start Your Project <Icon name="arrow" className="w-4 h-4" />
           </LinkButton>
-          <LinkButton href="#pricing" variant="dark" className="w-full sm:w-auto bg-white/10 border-white/30">
-            Get an Instant Estimate
+          <LinkButton href="#engagement" variant="dark" className="w-full sm:w-auto bg-white/10 border-white/30">
+            See Engagement Models
           </LinkButton>
         </div>
       </Container>
@@ -988,7 +906,7 @@ function Contact() {
           <ul className="space-y-5">
             {[
               { icon: "mail", title: "Share your requirements", desc: "A few lines about your goals, timeline and current tools." },
-              { icon: "users", title: "Discovery call", desc: "We walk through scope, options and any AI opportunities." },
+              { icon: "users", title: "Discovery call", desc: "We review your Salesforce, ServiceNow, security or AI needs." },
               { icon: "rocket", title: "Proposal & kickoff", desc: "You receive a clear plan, estimate and delivery timeline." },
             ].map((s) => (
               <li key={s.title} className="flex gap-4">
@@ -1084,8 +1002,8 @@ function Footer() {
             <img src={LOGO_SRC} alt="Aviskan Technologies" className="h-10 w-auto" />
           </a>
           <p className="text-sm text-slate-400 leading-relaxed mb-5">
-            Aviskan Technologies designs and builds AI-powered software, SaaS platforms
-            and automation systems for ambitious businesses.
+            Aviskan Technologies delivers Salesforce, ServiceNow, cyber security and
+            generative AI solutions for ambitious businesses.
           </p>
           <div className="flex gap-3">
             {[
@@ -1122,7 +1040,7 @@ function Footer() {
         <div>
           <h4 className={col}>Services</h4>
           <ul className="space-y-2.5 text-sm">
-            {["Website Development", "SaaS Product Engineering", "Generative AI & AI Agents", "WhatsApp Automations", "CRM / ERP Integrations"].map((item) => (
+            {["Salesforce", "ServiceNow", "Cyber Security", "Generative AI & AI Agents"].map((item) => (
               <li key={item}>
                 <a href="#services" className={link}>
                   {item}
@@ -1135,7 +1053,7 @@ function Footer() {
         <div>
           <h4 className={col}>Stay Updated</h4>
           <p className="text-sm text-slate-400 mb-4">
-            Get practical AI and engineering insights in your inbox.
+            Get Salesforce, ServiceNow, security and AI insights in your inbox.
           </p>
           <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
             <input
@@ -1175,7 +1093,7 @@ function App() {
         <Services />
         <Ecosystem />
         <Process />
-        <PricingConfigurator />
+        <Engagement />
         <VisualizedAutomations />
         <Projects />
         <Testimonials />
