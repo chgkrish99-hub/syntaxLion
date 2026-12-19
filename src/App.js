@@ -4,71 +4,156 @@ import FacebookIcon from "./icons/facebook-light-icon.svg";
 import LinkedinIcon from "./icons/linkedin.jpg";
 import YoutubeIcon from "./icons/youtube-light-icon.svg";
 
+const LOGO_SRC = `${process.env.PUBLIC_URL}/aviskan-logo.png`;
+
+/* ---------------------------------------------
+   Icons (simple inline line icons)
+--------------------------------------------- */
+
+const ICON_PATHS = {
+  code: "M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14",
+  layers: "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5",
+  cpu: "M9 9h6v6H9zM5 5h14v14H5zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3",
+  sparkles: "M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z",
+  workflow: "M4 4h6v6H4zM14 14h6v6h-6zM7 10v4a3 3 0 003 3h4",
+  chat: "M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z",
+  target: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01",
+  shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4",
+  cloud: "M7 18a4 4 0 01-.6-8A6 6 0 0118 9a4.5 4.5 0 01-1 9H7z",
+  server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+  chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  check: "M5 12l4 4 10-10",
+  arrow: "M5 12h14M13 6l6 6-6 6",
+  bolt: "M13 2L4 14h7l-1 8 9-12h-7l1-8z",
+  search: "M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4",
+  pen: "M4 20h4L19 9l-4-4L4 16v4z",
+  rocket: "M14 4c3 0 6 3 6 6l-7 7-6-6 7-7zM7 11H4l-1 3 3 1M13 17v3l-3 1-1-3M15 9h.01",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
+  users: "M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.9M15 3.1a3.5 3.5 0 010 6.8",
+};
+
+function Icon({ name, className = "w-5 h-5" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d={ICON_PATHS[name]} />
+    </svg>
+  );
+}
+
 /* ---------------------------------------------
    Static data
 --------------------------------------------- */
 
-const LOGOS = [
-  { icon: "⬡", name: "Node Scalability Enterprise" },
-  { icon: "⚛", name: "Advanced React Core" },
-  { icon: "🛡", name: "CyberSec Enterprise" },
-  { icon: "aws", name: "Amazon Web Services" },
-  { icon: "🐍", name: "AI Engine Architecture" },
-  { icon: "◆", name: "Cognitive Compute" },
-];
-
 const SERVICES = [
   {
-    icon: "🖥️",
+    icon: "code",
+    tone: "bg-blue-50 text-brand-blue",
     title: "Website Development",
-    desc: "Custom interactive high-fidelity portals, premium enterprise landing pages, complex headless e-commerce structures, and modern WebGL platforms optimized for speed.",
+    desc: "Fast, accessible websites, landing pages and headless e-commerce storefronts built to rank well and convert visitors into customers.",
     tags: ["NEXT.JS", "REACT"],
   },
   {
-    icon: "🧩",
+    icon: "layers",
+    tone: "bg-sky-50 text-brand-sky",
     title: "SaaS Product Engineering",
-    desc: "Architecting multi-tenant cloud subscription software, advanced analytics consoles, secure database infrastructure, and robust API scaling structures.",
+    desc: "Multi-tenant subscription platforms, admin consoles, secure data layers and APIs designed to scale with your user base.",
     tags: ["NODE", "AWS", "SERVERLESS"],
   },
   {
-    icon: "🤖",
+    icon: "sparkles",
+    tone: "bg-orange-50 text-brand-orange",
     title: "AI Tools & Agents",
-    desc: "Custom LLM pipelines, autonomous multi-agent decision systems, advanced RAG data lookup integrations, cognitive text processing engines, and analytics.",
-    tags: ["GEMINI", "LLM", "RAG"],
+    desc: "Custom LLM assistants, retrieval-augmented search over your own documents and agents that take real actions inside your tools.",
+    tags: ["LLM", "RAG", "AGENTS"],
   },
   {
-    icon: "🔀",
+    icon: "workflow",
+    tone: "bg-indigo-50 text-brand-navy",
     title: "AI Workflows & CRM",
-    desc: "Streamline lead distribution pipelines, dynamic custom ERP syncing mechanisms, automate scheduling systems, and eliminate manual redundant data entries.",
+    desc: "Lead routing, ERP and CRM sync, scheduling and reporting automations that remove repetitive manual data entry.",
     tags: ["AUTOMATION", "CRM"],
   },
   {
-    icon: "💬",
+    icon: "chat",
+    tone: "bg-emerald-50 text-emerald-600",
     title: "WhatsApp Automations",
-    desc: "Implement automated conversational WhatsApp support funnels, transactional notification bots, lead acquisition pathways, and instant response agents.",
+    desc: "Conversational support flows, order and booking notifications, and lead capture bots on the WhatsApp Business API.",
     tags: ["API INTEGRATION"],
   },
   {
-    icon: "🎯",
+    icon: "target",
+    tone: "bg-rose-50 text-rose-500",
     title: "Branding & Growth",
-    desc: "Next-level UI/UX brand guidelines, comprehensive conversion rate optimizations, automated high-converting ad engines, and performance scaling models.",
+    desc: "UI/UX and brand systems, conversion-rate optimisation and performance marketing set-ups that grow measurable results.",
     tags: ["GROWTH", "UI/UX"],
   },
 ];
 
-const WHY_US = [
+// "Ecosystem Coverage" — technology areas we cover. The last item is the
+// newly added trending AI capability.
+const ECOSYSTEM = [
   {
-    icon: "🧠",
-    title: "AI-First Core Architecture",
-    desc: "We do not simply patch standard templates with basic chatbots. We architect native, advanced cognitive structures directly into your application framework using top-tier LLM workflows, automated vector stores, and custom semantic data layers.",
-    footer: { label: "Live Token Flow", meta: "latency: 32ms" },
+    name: "Node.js & Scalable Backends",
+    badge: "Core Stack",
+    eng: "API gateways, microservices, event queues and real-time sockets",
+    biz: "Platforms that stay fast as traffic and data grow",
   },
   {
-    icon: "🔓",
-    title: "Fortress Security",
-    desc: "Every system is engineered with elite-level security audits, robust OAuth2 standards, end-to-end data encryption layers, and routine penetration checks.",
-    footer: { label: "ISO/IEC 27001 Compliant Architectures", meta: null },
+    name: "React & Next.js",
+    badge: "Core Stack",
+    eng: "SSR / ISR web apps, design systems and headless commerce",
+    biz: "SEO-friendly experiences that load fast and convert",
   },
+  {
+    name: "Cyber Security",
+    badge: "Assurance",
+    eng: "OAuth2 / SSO, encryption, security audits and penetration tests",
+    biz: "Enterprise-grade trust and compliance readiness",
+  },
+  {
+    name: "Amazon Web Services",
+    badge: "Cloud",
+    eng: "Serverless, containers, CI/CD and infrastructure as code",
+    biz: "Reliable, cost-efficient cloud operations",
+  },
+  {
+    name: "AI Engine Architecture",
+    badge: "AI",
+    eng: "Python ML services, vector databases and RAG pipelines",
+    biz: "Answers grounded in your own business data",
+  },
+  {
+    name: "Data & Analytics",
+    badge: "Insights",
+    eng: "Data pipelines, BI dashboards and predictive models",
+    biz: "Decisions backed by real-time insight",
+  },
+  {
+    name: "Generative AI & AI Agents",
+    badge: "Trending",
+    trending: true,
+    eng: "LLM copilots, multi-agent workflows, MCP tool integrations and evaluation pipelines",
+    biz: "Agents that handle support, sales and operations tasks 24/7",
+  },
+];
+
+const PROCESS = [
+  { icon: "search", title: "Stage 01: Discovery & Audit", desc: "We map your goals, current tools and workflow bottlenecks, then agree a clear scope and blueprint." },
+  { icon: "pen", title: "Stage 02: Prototype & Design", desc: "Wireframes and high-fidelity designs you can click through and approve before a line of production code." },
+  { icon: "code", title: "Stage 03: Build & AI Layering", desc: "We develop on React / Next.js and serverless cloud, and integrate LLMs, APIs and automations." },
+  { icon: "rocket", title: "Stage 04: QA & Launch", desc: "Performance, mobile and security testing, followed by a monitored launch and scaling plan." },
+  { icon: "sparkles", title: "AI-First Architecture", desc: "AI is designed into the product from day one — vector stores, retrieval and agent routing, not a bolted-on chatbot." },
+  { icon: "shield", title: "Security by Default", desc: "OAuth2 standards, end-to-end encryption and routine security reviews are part of every engagement." },
 ];
 
 const ARCHITECTURES = [
@@ -86,140 +171,163 @@ const ADDONS = [
 
 const SCALE_LEVELS = [
   { label: "Startup / MVP", mult: 1 },
-  { label: "Mid-Market Expansion", mult: 1.25 },
-  { label: "Enterprise High-Load", mult: 1.6 },
+  { label: "Mid-Market", mult: 1.25 },
+  { label: "Enterprise", mult: 1.6 },
 ];
 
 const AUTOMATION_FLOWS = {
   whatsapp: {
-    tabLabel: "WHATSAPP FLOW",
+    tabLabel: "WhatsApp Flow",
     steps: [
-      { icon: "⇥", color: "text-emerald-600 bg-emerald-100", title: "WhatsApp Lead Inbound", sub: "User queries pricing info" },
-      { icon: "🤖", color: "text-cyan-600 bg-cyan-100", title: "AI Processing Hub", sub: "Classifies intent & extracts details" },
-      { icon: "💬", color: "text-blue-600 bg-blue-100", title: "Automated Answer", sub: "Dispatches customized catalog" },
-      { icon: "🗄️", color: "text-fuchsia-600 bg-fuchsia-100", title: "CRM System Updated", sub: "Auto logs lead & schedules follow-up" },
+      { icon: "chat", color: "text-emerald-600 bg-emerald-50", title: "WhatsApp Lead Inbound", sub: "User asks for pricing info" },
+      { icon: "sparkles", color: "text-brand-orange bg-orange-50", title: "AI Processing Hub", sub: "Classifies intent & extracts details" },
+      { icon: "bolt", color: "text-brand-blue bg-blue-50", title: "Automated Answer", sub: "Sends a tailored catalogue" },
+      { icon: "server", color: "text-brand-navy bg-indigo-50", title: "CRM Updated", sub: "Logs the lead & schedules follow-up" },
     ],
   },
   crm: {
-    tabLabel: "CRM FUNNEL",
+    tabLabel: "CRM Funnel",
     steps: [
-      { icon: "📥", color: "text-emerald-600 bg-emerald-100", title: "Lead Captured", sub: "Form or ad submission synced instantly" },
-      { icon: "🧠", color: "text-cyan-600 bg-cyan-100", title: "AI Qualification", sub: "Scores and segments lead automatically" },
-      { icon: "🗂️", color: "text-blue-600 bg-blue-100", title: "CRM Record Created", sub: "Pushes contact & deal stage to CRM" },
-      { icon: "📅", color: "text-fuchsia-600 bg-fuchsia-100", title: "Follow-Up Scheduled", sub: "Auto-assigns rep & sets reminder" },
+      { icon: "mail", color: "text-emerald-600 bg-emerald-50", title: "Lead Captured", sub: "Form or ad submission synced instantly" },
+      { icon: "sparkles", color: "text-brand-orange bg-orange-50", title: "AI Qualification", sub: "Scores and segments the lead" },
+      { icon: "layers", color: "text-brand-blue bg-blue-50", title: "CRM Record Created", sub: "Pushes contact & deal stage to CRM" },
+      { icon: "clock", color: "text-brand-navy bg-indigo-50", title: "Follow-Up Scheduled", sub: "Assigns a rep & sets a reminder" },
     ],
   },
 };
 
-const TIMELINE_STEPS = [
-  { num: "01", title: "Architectural Discovery & Audit", desc: "We deep dive into your business metrics, existing tools infrastructure, and workflow bottlenecks to frame a blueprint." },
-  { num: "02", title: "High-Fidelity Prototyping", desc: "Our elite designers construct absolute wireframes and fully realized design mockups aligning with high-tech startup aesthetics." },
-  { num: "03", title: "Development & Custom AI Layering", desc: "We construct the logic using optimized React/Next platforms and integrate serverless cloud modules, LLMs, and API channels." },
-  { num: "04", title: "Quality Assurance & Dynamic Scaling", desc: "Rigorous speed optimization checks, mobile viewport compliance tests, penetration tests, and secure launch scaling cycles." },
-];
-
 const PROJECTS = [
   {
-    status: "deployed_production",
     tags: ["FINTECH", "SAAS"],
     year: "Launched 2025",
     name: "FinTech Core AI Platform",
-    sub: "Multi-Tenant Automated Financial Advisor Console",
+    sub: "Multi-tenant automated financial advisor console",
     title: "AlphaAdvisor SaaS",
-    desc: "Architected custom RAG models syncing massive economic financial data streams. Cut advisory manual report cycles from 4 hours to just 90 seconds.",
+    desc: "Custom RAG models over large financial data streams cut manual advisory report cycles from 4 hours to about 90 seconds.",
+    icon: "chart",
   },
   {
-    status: "active_integration",
     tags: ["AUTOMATION", "CRM"],
     year: "Launched 2026",
     name: "Omnichannel WhatsApp Agent",
-    sub: "AI-Powered Real Estate Automations Engine",
+    sub: "AI-powered real estate automation engine",
     title: "ApexRent CRM Automations",
-    desc: "Automated lead generation, matching, and WhatsApp booking procedures. Generated over 14,000 automated scheduled visits without a single customer support staff hire.",
+    desc: "Automated lead capture, property matching and WhatsApp booking — over 14,000 scheduled visits without adding support staff.",
+    icon: "chat",
   },
 ];
 
 const TESTIMONIALS = [
   {
     quote:
-      "Teckstan completely changed how we handle inbound client queries. The WhatsApp AI agent integration they developed qualifies 24/7, routing warm leads directly to our representatives. Our conversions increased by 42% in just two months!",
+      "Aviskan completely changed how we handle inbound client queries. The WhatsApp AI agent qualifies leads 24/7 and routes warm ones straight to our team. Conversions rose 42% in two months.",
     initials: "DK",
     name: "Daniel K.",
     title: "VP of Growth, ApexRent Ltd",
-    ring: "bg-emerald-100 text-emerald-700",
+    ring: "bg-orange-100 text-brand-orange",
   },
   {
     quote:
-      "The multi-tenant SaaS architecture build was absolute perfection. Teckstan's clean Next.js patterns and reliable cloud deployment enabled us to pass rigorous security validation checks with enterprise clients on our first attempt.",
+      "The multi-tenant SaaS build was excellent. Clean Next.js patterns and a reliable cloud set-up helped us pass enterprise security reviews on the first attempt.",
     initials: "SM",
     name: "Sophia M.",
-    title: "Chief Technical Officer, AlphaAdvisor",
-    ring: "bg-blue-100 text-blue-700",
+    title: "CTO, AlphaAdvisor",
+    ring: "bg-blue-100 text-brand-blue",
   },
   {
     quote:
-      "Our CRM integration used to require massive spreadsheet migrations. Their automated node pipelines now route invoices, trigger slack updates, and push database records seamlessly. Incredible precision code.",
+      "Our CRM work used to mean huge spreadsheet migrations. Their automation pipelines now route invoices, trigger Slack updates and push records seamlessly.",
     initials: "HJ",
     name: "Harvey J.",
     title: "Founder, NexaChain Systems",
-    ring: "bg-violet-100 text-violet-700",
+    ring: "bg-sky-100 text-brand-sky",
   },
 ];
 
 const FAQS = [
   {
     q: "What exactly is an \u201cAI-First\u201d architecture?",
-    a: "Conventional platforms patch basic template sites with third-party iframe chatbots. Teckstan architectures are natively engineered from the ground up for cognitive workloads. This means custom vector storage layers, dynamic Retrieval-Augmented Generation (RAG) loops, intelligent LLM agent routing, and asynchronous webhook pipelines built into clean Next.js server actions.",
+    a: "Instead of adding a third-party chatbot to a template site, we design the product around AI from the start: vector storage, retrieval-augmented generation (RAG), LLM agent routing and asynchronous pipelines built into the application itself.",
+  },
+  {
+    q: "Do you build generative AI agents for our own tools?",
+    a: "Yes. We build copilots and multi-agent workflows that can read your documents, call your APIs and take actions in tools such as your CRM, helpdesk or ERP, with guardrails, logging and human approval where needed.",
   },
   {
     q: "How do you guarantee scalability during traffic spikes?",
-    a: "We design around serverless functions on AWS and decoupled multi-tenant databases. Together with smart Redis caching algorithms and edge state hydration, your platforms can instantly handle millions of concurrent operations without lag.",
+    a: "We design around serverless functions on AWS, decoupled databases and caching, so your platform can absorb traffic spikes without slowing down.",
   },
   {
-    q: "Can you integrate with our existing legacy CRM/ERP systems?",
-    a: "Yes. We build custom secure API middleware orchestration layers that map, convert, and stream data smoothly between modern LLM endpoints and closed systems such as Salesforce, HubSpot, SAP, or legacy SQL databases. All data flows securely with end-to-end encryption.",
+    q: "Can you integrate with our existing CRM/ERP systems?",
+    a: "Yes. We build secure API middleware that maps and syncs data between modern AI services and systems such as Salesforce, HubSpot, SAP or legacy SQL databases, with encryption end to end.",
   },
   {
-    q: "How does the Project Configurator pricing work?",
-    a: "Our interactive calculator compiles a transparent scope baseline. By choosing the core project type, layering specific automations, and configuring scalability metrics, you get an accurate cost range. This helps prevent scope creep and accelerates contract deployment.",
+    q: "How does the pricing estimator work?",
+    a: "Choose the core project type, add the integrations you need and set the expected scale. The estimator gives a transparent cost range and timeline that we then confirm after a short discovery call.",
   },
   {
-    q: "What post-launch maintenance guarantees do you provide?",
-    a: "Every engagement ships with a 30-day maintenance guarantee covering bug fixes, security patches, and minor adjustments, with extended retainer plans available for ongoing support.",
+    q: "What post-launch support do you provide?",
+    a: "Every engagement includes 30 days of maintenance covering bug fixes, security patches and minor adjustments, with retainer plans available for ongoing support.",
   },
+];
+
+const NAV_LINKS = [
+  { label: "Services", href: "#services" },
+  { label: "Ecosystem", href: "#ecosystem" },
+  { label: "Process", href: "#process" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Projects", href: "#projects" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact Us", href: "#contact" },
 ];
 
 /* ---------------------------------------------
    Small shared components
 --------------------------------------------- */
 
-function GradientButton({ children, className = "", ...props }) {
+const BTN_BASE =
+  "inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue disabled:opacity-70 disabled:cursor-wait";
+
+const BTN_VARIANTS = {
+  primary: "bg-brand-blue text-white hover:bg-brand-navy shadow-lg shadow-blue-600/20",
+  accent: "bg-brand-orange text-white hover:bg-orange-500 shadow-lg shadow-orange-500/20",
+  dark: "bg-white/5 text-white border border-white/15 hover:bg-white/10",
+  outline: "bg-white text-brand-navy border border-slate-300 hover:border-brand-blue hover:text-brand-blue",
+  white: "bg-white text-brand-blue hover:bg-blue-50",
+};
+
+function Button({ variant = "primary", className = "", children, ...props }) {
   return (
-    <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-400 hover:opacity-90 transition shadow-lg shadow-violet-200 ${className}`}
-      {...props}
-    >
+    <button className={`${BTN_BASE} ${BTN_VARIANTS[variant]} ${className}`} {...props}>
       {children}
     </button>
   );
 }
 
-function LogoMark({ className = "" }) {
+function LinkButton({ variant = "primary", className = "", children, ...props }) {
   return (
-    <span
-      className={`inline-flex items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 font-black text-white ${className}`}
-    >
-      T
-    </span>
+    <a className={`${BTN_BASE} ${BTN_VARIANTS[variant]} ${className}`} {...props}>
+      {children}
+    </a>
   );
 }
 
-function SectionEyebrow({ children }) {
+function SectionHeader({ eyebrow, title, children, dark = false }) {
   return (
-    <p className="text-xs font-bold tracking-widest text-cyan-600 uppercase mb-3 text-center">
-      {children}
-    </p>
+    <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+      <p className={`text-xs font-bold tracking-[0.18em] uppercase mb-3 ${dark ? "text-brand-sky" : "text-brand-blue"}`}>
+        {eyebrow}
+      </p>
+      <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 ${dark ? "text-white" : "text-brand-ink"}`}>
+        {title}
+      </h2>
+      {children && <p className={dark ? "text-slate-400" : "text-slate-600"}>{children}</p>}
+    </div>
   );
+}
+
+function Container({ className = "", children }) {
+  return <div className={`max-w-7xl mx-auto px-5 sm:px-6 ${className}`}>{children}</div>;
 }
 
 /* ---------------------------------------------
@@ -228,56 +336,57 @@ function SectionEyebrow({ children }) {
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const links = ["Services", "Why Choose Us", "Pricing Configurator", "AI Workflows", "Projects", "Testimonials", "FAQ"];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-2 font-extrabold text-lg text-slate-900">
-          <LogoMark className="w-8 h-8 text-lg" />
-          Teck<span className="text-violet-600">Stan</span>
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+      <Container className="h-[72px] flex items-center justify-between gap-6">
+        <a href="#home" className="flex items-center shrink-0" aria-label="Aviskan Technologies home">
+          <img src={LOGO_SRC} alt="Aviskan Technologies" className="h-10 sm:h-11 w-auto" />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7">
-          {links.map((l) => (
-            <a
-              key={l}
-              href={`#${l.toLowerCase().replace(/\s+/g, "-")}`}
-              className="text-sm font-medium text-slate-600 hover:text-violet-600 transition"
-            >
-              {l}
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main">
+          {NAV_LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="text-sm font-medium text-slate-600 hover:text-brand-blue transition">
+              {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
-          <a href="#pricing-configurator" className="text-sm font-semibold border border-slate-300 rounded-lg px-4 py-2.5 hover:border-violet-400 transition">
-            ESTIMATE PROJECT
-          </a>
-          <a href="#contact">
-            <GradientButton className="text-sm px-5 py-2.5">
-              GET STARTED →
-            </GradientButton>
-          </a>
+        <div className="hidden lg:block">
+          <LinkButton href="#contact" className="py-2.5 px-5">
+            Get a Quote <Icon name="arrow" className="w-4 h-4" />
+          </LinkButton>
         </div>
 
-        <button className="lg:hidden flex flex-col gap-1.5" onClick={() => setOpen(!open)} aria-label="Menu">
-          <span className="w-6 h-0.5 bg-slate-900" />
-          <span className="w-6 h-0.5 bg-slate-900" />
-          <span className="w-6 h-0.5 bg-slate-900" />
+        <button
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-brand-navy"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
         </button>
-      </div>
+      </Container>
 
       {open && (
-        <div className="lg:hidden border-t border-slate-200 px-6 py-4 flex flex-col gap-4 bg-white">
-          {links.map((l) => (
-            <a key={l} href={`#${l.toLowerCase().replace(/\s+/g, "-")}`} className="text-sm font-medium text-slate-700" onClick={() => setOpen(false)}>
-              {l}
-            </a>
-          ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="block">
-            <GradientButton className="text-sm w-full">GET STARTED →</GradientButton>
-          </a>
+        <div className="lg:hidden border-t border-slate-200 bg-white shadow-lg">
+          <Container className="py-4 flex flex-col">
+            {NAV_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="py-3 text-sm font-medium text-slate-700 border-b border-slate-100 last:border-0"
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </a>
+            ))}
+            <LinkButton href="#contact" className="mt-4 w-full" onClick={() => setOpen(false)}>
+              Get a Quote <Icon name="arrow" className="w-4 h-4" />
+            </LinkButton>
+          </Container>
         </div>
       )}
     </header>
@@ -288,92 +397,68 @@ function Navbar() {
    Hero
 --------------------------------------------- */
 
+const HIGHLIGHTS = [
+  { icon: "sparkles", title: "AI-Powered Solutions", desc: "Generative AI, agents and automation designed into every product we ship." },
+  { icon: "bolt", title: "Premium, Fast Codebase", desc: "Clean React, Next.js and Node architectures optimised for speed and scale." },
+  { icon: "shield", title: "Secure & Supported", desc: "Security-first engineering with a 30-day maintenance guarantee after launch." },
+];
+
 function Hero() {
   return (
-    <section id="home" className="relative bg-gradient-to-b from-white to-slate-50">
-      <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-cyan-700 bg-cyan-50 border border-cyan-200 rounded-full px-4 py-1.5 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
-            NEXT-GEN AI TRANSFORMATION
+    <section id="home">
+      <div className="relative overflow-hidden bg-brand-ink">
+        {/* soft brand glows */}
+        <div className="pointer-events-none absolute -top-40 -left-32 w-[480px] h-[480px] rounded-full bg-brand-blue/30 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-48 -right-24 w-[420px] h-[420px] rounded-full bg-brand-orange/20 blur-3xl" />
+
+        <Container className="relative pt-20 pb-28 sm:pt-24 sm:pb-36 text-center">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold text-sky-200 bg-white/5 border border-white/15 rounded-full px-4 py-1.5 mb-7">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
+            AI, SaaS &amp; Automation Engineering
           </span>
 
-          <h1 className="text-5xl sm:text-6xl font-black leading-[1.05] text-slate-900 mb-6">
-            Engineering The{" "}
-            <span className="bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-transparent">
-              Future With AI
-            </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-6 max-w-4xl mx-auto">
+            Engineering the{" "}
+            <span className="bg-gradient-to-r from-brand-sky to-brand-blue bg-clip-text text-transparent">Future</span>
+            <br className="hidden sm:block" /> with{" "}
+            <span className="text-brand-orange">Intelligent</span> Software
           </h1>
 
-          <p className="text-lg text-slate-600 max-w-xl mb-8">
-            We build elite, custom-tailored AI-powered websites, custom
-            enterprise software, multi-tenant SaaS architectures, complex
-            workflow automations, and intelligent chatbot systems.
+          <p className="text-lg sm:text-xl font-semibold text-white/90 mb-4">
+            From idea to AI-powered product, under one roof.
+          </p>
+          <p className="text-base text-slate-400 max-w-2xl mx-auto mb-10">
+            Aviskan Technologies builds custom websites, multi-tenant SaaS platforms,
+            generative AI agents and workflow automations that help growing businesses
+            move faster.
           </p>
 
-          <div className="flex flex-wrap gap-4 mb-8">
-            <div className="flex items-center gap-3 border border-slate-200 rounded-xl px-4 py-3 bg-white shadow-sm">
-              <span className="text-xl">🤖</span>
-              <div>
-                <p className="font-semibold text-sm text-slate-900">AI-Powered Solutions</p>
-                <p className="text-xs text-slate-500">Fully Automated</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 border border-slate-200 rounded-xl px-4 py-3 bg-white shadow-sm">
-              <span className="text-xl">💎</span>
-              <div>
-                <p className="font-semibold text-sm text-slate-900">Premium Codebase</p>
-                <p className="text-xs text-slate-500">Apple-Grade Optimization</p>
-              </div>
-            </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <LinkButton href="#contact" className="w-full sm:w-auto">
+              Start Your Project <Icon name="arrow" className="w-4 h-4" />
+            </LinkButton>
+            <LinkButton href="#pricing" variant="dark" className="w-full sm:w-auto">
+              Estimate Project Cost
+            </LinkButton>
           </div>
-
-          <div className="flex flex-wrap gap-4">
-            <a href="#pricing-configurator">
-              <GradientButton>LAUNCH PROJECT CONFIGURATOR 📄</GradientButton>
-            </a>
-            <a href="#services" className="inline-flex items-center gap-2 rounded-lg px-6 py-3 font-semibold border border-slate-300 hover:border-violet-400 transition">
-              EXPLORE SERVICES
-            </a>
-          </div>
-        </div>
-
-        <div className="relative bg-white border border-slate-200 rounded-2xl shadow-xl p-8">
-          <span className="absolute -top-3 right-6 text-xs font-bold bg-gradient-to-r from-violet-600 to-cyan-400 text-white rounded-full px-3 py-1">
-            TECKSTAN CORE V3.0
-          </span>
-          <div className="flex items-center justify-center h-48">
-            <LogoMark className="w-24 h-24 text-5xl shadow-lg shadow-violet-200" />
-          </div>
-          <div className="border-t border-slate-200 pt-4 mt-4">
-            <div className="flex items-center justify-between mb-3">
-              <p className="font-semibold text-sm text-slate-900">System Diagnostics</p>
-              <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> ONLINE
-              </span>
-            </div>
-            <div className="bg-slate-900 rounded-lg p-4 font-mono text-xs text-emerald-400 space-y-1">
-              <p>&gt; initializing quantum neural s_teckstan_core</p>
-              <p>&gt; active logo gradient nodes: 42</p>
-              <div className="w-full h-1.5 bg-slate-700 rounded-full mt-2 overflow-hidden">
-                <div className="h-full w-4/5 bg-gradient-to-r from-violet-500 to-cyan-400" />
-              </div>
-            </div>
-          </div>
-        </div>
+        </Container>
       </div>
 
-      <div className="border-t border-slate-200 py-10 overflow-hidden">
-        <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase mb-6">
-          Powering Digital Ecosystems Globally
-        </p>
-        <div className="flex whitespace-nowrap animate-marquee">
-          {[...LOGOS, ...LOGOS].map((l, i) => (
-            <span key={i} className="flex items-center gap-2 mx-8 text-slate-500 font-semibold text-sm shrink-0">
-              <span>{l.icon}</span> {l.name}
-            </span>
-          ))}
-        </div>
+      {/* highlight cards overlapping the hero */}
+      <div className="bg-white">
+        <Container className="relative -mt-16 sm:-mt-20 pb-16 sm:pb-20">
+          <div className="grid md:grid-cols-3 gap-5">
+            {HIGHLIGHTS.map((h) => (
+              <div key={h.title} className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-900/5 p-6 sm:p-7">
+                <div className="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-4">
+                  <Icon name={h.icon} className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-brand-ink mb-1.5">{h.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{h.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
       </div>
     </section>
   );
@@ -385,77 +470,127 @@ function Hero() {
 
 function Services() {
   return (
-    <section id="services" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionEyebrow>Enterprise Architecture</SectionEyebrow>
-        <h2 className="text-4xl font-black text-center text-slate-900 mb-4">Elite Service Suite</h2>
-        <p className="text-center text-slate-600 max-w-2xl mx-auto mb-14">
-          Explore our meticulously calibrated suite of digital transformation
-          services designed for visionary brands seeking hyper-scale growth.
-        </p>
+    <section id="services" className="py-20 sm:py-24 bg-slate-50">
+      <Container>
+        <SectionHeader eyebrow="What We Do" title="Our Service Suite">
+          Digital product, AI and automation services for brands that want to grow
+          faster with less manual work.
+        </SectionHeader>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((s) => (
-            <div key={s.title} className="border border-slate-200 rounded-2xl p-7 bg-slate-50 hover:shadow-lg hover:-translate-y-1 transition">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center text-xl mb-5">
-                {s.icon}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SERVICES.map((s, i) => (
+            <div
+              key={s.title}
+              className="group flex flex-col bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition"
+            >
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${s.tone}`}>
+                <Icon name={s.icon} className="w-6 h-6" />
               </div>
-              <h3 className="font-bold text-lg text-slate-900 mb-2">{s.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed mb-6">{s.desc}</p>
-              <div className="flex items-center justify-between border-t border-slate-200 pt-4">
-                <span className="text-xs font-bold text-cyan-600 space-x-1">
-                  {s.tags.join(" / ")}
-                </span>
-                <span className="text-sm font-semibold text-slate-900">Configure ›</span>
+              <span className="self-start text-[11px] font-bold tracking-wide text-brand-blue bg-blue-50 rounded px-2 py-0.5 mb-3">
+                SERVICE {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-bold text-lg text-brand-ink mb-2">{s.title}</h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-1">{s.desc}</p>
+              <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+                <span className="text-[11px] font-bold tracking-wide text-slate-500">{s.tags.join(" · ")}</span>
+                <a href="#contact" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-blue group-hover:gap-2 transition-all">
+                  Enquire <Icon name="arrow" className="w-4 h-4" />
+                </a>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
 
 /* ---------------------------------------------
-   Why Choose Us
+   Ecosystem Coverage
 --------------------------------------------- */
 
-function WhyUs() {
+function Ecosystem() {
   return (
-    <section id="why-choose-us" className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionEyebrow>Why Teckstan</SectionEyebrow>
-        <h2 className="text-4xl font-black text-center text-slate-900 mb-4">Engineered For Domination</h2>
-        <p className="text-center text-slate-600 max-w-2xl mx-auto mb-14">
-          Discover the architectural differences that elevate Teckstan from
-          conventional IT shops to a world-class AI digital titan.
-        </p>
+    <section id="ecosystem" className="py-20 sm:py-24 bg-white">
+      <Container>
+        <SectionHeader eyebrow="Technology Practice" title="Ecosystem Coverage">
+          Engineering depth and business outcomes across every platform we work on.
+        </SectionHeader>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {WHY_US.map((w) => (
-            <div key={w.title} className="bg-white border border-slate-200 rounded-2xl p-8">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center text-xl mb-5">
-                {w.icon}
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          {ECOSYSTEM.map((e) => (
+            <div
+              key={e.name}
+              className={`relative rounded-2xl border p-6 flex flex-col transition hover:shadow-lg hover:shadow-slate-900/5 ${
+                e.trending ? "border-brand-orange/40 bg-gradient-to-b from-orange-50/70 to-white ring-1 ring-brand-orange/20" : "border-slate-200 bg-slate-50/60"
+              }`}
+            >
+              <span
+                className={`self-start text-[11px] font-semibold rounded-md px-2 py-1 mb-3 ${
+                  e.trending ? "bg-brand-orange text-white" : "bg-blue-50 text-brand-blue"
+                }`}
+              >
+                {e.trending && "🔥 "}
+                {e.badge}
+              </span>
+              <h3 className="font-bold text-lg leading-snug text-brand-ink mb-5">{e.name}</h3>
+
+              <p className="text-[11px] font-bold tracking-wide uppercase text-brand-blue mb-2">Engineering Capabilities</p>
+              <p className="text-sm text-slate-600 bg-white border border-slate-200 rounded-lg p-3 mb-4">{e.eng}</p>
+
+              <p className="text-[11px] font-bold tracking-wide uppercase text-emerald-600 mb-2">Business Outcomes</p>
+              <p className="text-sm text-slate-600 bg-white border border-slate-200 rounded-lg p-3">{e.biz}</p>
+            </div>
+          ))}
+
+          {/* call-to-action tile */}
+          <div className="rounded-2xl p-6 flex flex-col bg-gradient-to-br from-brand-blue to-brand-navy text-white">
+            <p className="text-[11px] font-bold tracking-widest uppercase text-sky-200 mb-3">Custom Builds</p>
+            <h3 className="font-bold text-xl mb-3">Need a different stack?</h3>
+            <p className="text-sm text-blue-100 mb-5">
+              We regularly work across new frameworks and platforms. Tell us what you run today.
+            </p>
+            <ul className="space-y-2 text-sm mb-6 flex-1">
+              {["Free scoping call", "Fixed-range estimates", "30-day post-launch support"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Icon name="check" className="w-4 h-4 text-brand-orange" /> {t}
+                </li>
+              ))}
+            </ul>
+            <LinkButton href="#contact" variant="white" className="w-full">
+              Talk to an Expert
+            </LinkButton>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------------------------------------
+   Process / Why Aviskan (dark)
+--------------------------------------------- */
+
+function Process() {
+  return (
+    <section id="process" className="py-20 sm:py-24 bg-brand-ink">
+      <Container>
+        <SectionHeader eyebrow="How We Deliver" title="A Clear, Proven Delivery Process" dark>
+          A simple four-stage process, backed by the principles that set Aviskan apart.
+        </SectionHeader>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PROCESS.map((p) => (
+            <div key={p.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-7 hover:bg-white/[0.07] transition">
+              <div className="w-11 h-11 rounded-xl bg-brand-blue/20 text-brand-sky flex items-center justify-center mb-5">
+                <Icon name={p.icon} className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-xl text-slate-900 mb-3">{w.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed mb-6">{w.desc}</p>
-
-              {w.footer.meta ? (
-                <div className="bg-slate-900 rounded-lg p-4 font-mono text-xs text-emerald-400">
-                  <div className="flex justify-between text-slate-400 mb-2">
-                    <span>{w.footer.label}</span>
-                    <span>{w.footer.meta}</span>
-                  </div>
-                  <p>&gt; Prompt matching success: 99.8%</p>
-                  <p>&gt; user_token_usage: 1.4M / 2.0M absolute daily limits</p>
-                </div>
-              ) : (
-                <p className="text-xs font-bold text-cyan-600">🛡 {w.footer.label}</p>
-              )}
+              <h3 className="font-bold text-lg text-white mb-2">{p.title}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -483,35 +618,33 @@ function PricingConfigurator() {
   const fmt = (n) => `$${n.toLocaleString()}`;
 
   return (
-    <section id="pricing-configurator" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionEyebrow>Interactive Calculator</SectionEyebrow>
-        <h2 className="text-4xl font-black text-center text-slate-900 mb-4">Configure Your Architecture</h2>
-        <p className="text-center text-slate-600 max-w-2xl mx-auto mb-14">
-          Design your ideal scope, toggle modular service layers, and generate
-          a transparent technical execution estimate.
-        </p>
+    <section id="pricing" className="py-20 sm:py-24 bg-white">
+      <Container>
+        <SectionHeader eyebrow="Interactive Estimator" title="Estimate Your Project">
+          Pick a project type, add integrations and set your scale to see a
+          transparent cost range and timeline.
+        </SectionHeader>
 
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 border border-slate-200 rounded-2xl p-8 bg-slate-50">
-          <div>
-            <h3 className="font-bold text-lg text-slate-900 mb-4">1. Select Core Architectural Focus</h3>
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-8">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
+            <h3 className="font-bold text-brand-ink mb-4">1. Select your project type</h3>
             <div className="grid sm:grid-cols-2 gap-3 mb-8">
               {ARCHITECTURES.map((a) => (
                 <button
                   key={a.id}
                   onClick={() => setArchId(a.id)}
-                  className={`text-left rounded-xl border p-4 transition ${archId === a.id
-                    ? "border-cyan-400 bg-cyan-50 ring-1 ring-cyan-300"
-                    : "border-slate-200 bg-white hover:border-slate-300"
-                    }`}
+                  className={`text-left rounded-xl border p-4 transition ${
+                    archId === a.id ? "border-brand-blue bg-blue-50 ring-1 ring-brand-blue/40" : "border-slate-200 bg-white hover:border-slate-300"
+                  }`}
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className={`w-4 h-4 rounded-full border-2 flex-shrink-0 ${archId === a.id ? "border-cyan-500 bg-cyan-500" : "border-slate-300"
-                        }`}
+                      className={`w-4 h-4 rounded-full border-2 flex-shrink-0 ${
+                        archId === a.id ? "border-brand-blue bg-brand-blue shadow-[inset_0_0_0_2px_white]" : "border-slate-300"
+                      }`}
                     />
                     <div>
-                      <p className="font-semibold text-sm text-slate-900">{a.title}</p>
+                      <p className="font-semibold text-sm text-brand-ink">{a.title}</p>
                       <p className="text-xs text-slate-500">{a.sub}</p>
                     </div>
                   </div>
@@ -519,7 +652,7 @@ function PricingConfigurator() {
               ))}
             </div>
 
-            <h3 className="font-bold text-lg text-slate-900 mb-4">2. Layer Custom AI Integrations</h3>
+            <h3 className="font-bold text-brand-ink mb-4">2. Add AI integrations</h3>
             <div className="space-y-3 mb-8">
               {ADDONS.map((a) => (
                 <label
@@ -531,21 +664,21 @@ function PricingConfigurator() {
                       type="checkbox"
                       checked={addons[a.id]}
                       onChange={() => setAddons((p) => ({ ...p, [a.id]: !p[a.id] }))}
-                      className="w-4 h-4 accent-cyan-500"
+                      className="w-4 h-4 accent-brand-blue"
                     />
                     <div>
-                      <p className="font-semibold text-sm text-slate-900">{a.title}</p>
+                      <p className="font-semibold text-sm text-brand-ink">{a.title}</p>
                       <p className="text-xs text-slate-500">{a.desc}</p>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-cyan-600 whitespace-nowrap">+${a.price.toLocaleString()}</span>
+                  <span className="text-sm font-bold text-brand-orange whitespace-nowrap">+${a.price.toLocaleString()}</span>
                 </label>
               ))}
             </div>
 
-            <h3 className="font-bold text-lg text-slate-900 mb-2">3. Platform Complexity / Scale</h3>
+            <h3 className="font-bold text-brand-ink mb-2">3. Platform scale</h3>
             <p className="text-sm text-slate-500 mb-5">
-              Higher scalability demands complex load-balancing, cache structures, and database distribution models.
+              Higher scale needs load balancing, caching and distributed databases.
             </p>
             <input
               type="range"
@@ -554,48 +687,50 @@ function PricingConfigurator() {
               step="1"
               value={scaleIdx}
               onChange={(e) => setScaleIdx(Number(e.target.value))}
-              className="w-full accent-cyan-500 mb-3"
+              className="w-full accent-brand-blue mb-3"
+              aria-label="Platform scale"
             />
             <div className="flex justify-between text-xs font-semibold text-slate-500">
               {SCALE_LEVELS.map((s, i) => (
-                <span key={s.label} className={i === scaleIdx ? "text-cyan-600" : ""}>
-                  {s.label.toUpperCase()}
+                <span key={s.label} className={i === scaleIdx ? "text-brand-blue" : ""}>
+                  {s.label}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="bg-slate-900 text-white rounded-2xl p-8 h-fit sticky top-24">
-            <p className="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-4">Live Proposal Estimate</p>
-            <p className="text-xs text-slate-400 mb-1">Estimated Price Range</p>
-            <p className="text-4xl font-black mb-1">
+          <div className="bg-brand-ink text-white rounded-2xl p-6 sm:p-8 h-fit lg:sticky lg:top-24">
+            <p className="text-xs font-bold tracking-widest text-brand-sky uppercase mb-4">Live Estimate</p>
+            <p className="text-xs text-slate-400 mb-1">Estimated price range</p>
+            <p className="text-3xl sm:text-4xl font-extrabold mb-1">
               {fmt(low)} <span className="text-slate-500 font-normal">–</span>
             </p>
-            <p className="text-4xl font-black mb-4">{fmt(high)}</p>
-            <p className="text-xs text-slate-400 mb-6">Pricing dynamically tailored based on configurations</p>
+            <p className="text-3xl sm:text-4xl font-extrabold text-brand-orange mb-6">{fmt(high)}</p>
 
-            <div className="space-y-3 text-sm border-t border-slate-700 pt-5 mb-6">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Core Architectural Framework</span>
-                <span className="font-semibold">{arch.title}</span>
+            <div className="space-y-3 text-sm border-t border-white/10 pt-5 mb-6">
+              <div className="flex justify-between gap-4">
+                <span className="text-slate-400">Project type</span>
+                <span className="font-semibold text-right">{arch.title}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Approximate Launch Timeline</span>
-                <span className="font-semibold text-cyan-400">{arch.timeline}</span>
+              <div className="flex justify-between gap-4">
+                <span className="text-slate-400">Approx. timeline</span>
+                <span className="font-semibold text-brand-sky">{arch.timeline}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Maintenance Guarantee Included</span>
+              <div className="flex justify-between gap-4">
+                <span className="text-slate-400">Maintenance included</span>
                 <span className="font-semibold">30 Days</span>
               </div>
             </div>
 
-            <GradientButton className="w-full">LOCK IN THIS ESTIMATE 📄</GradientButton>
+            <LinkButton href="#contact" className="w-full">
+              Lock In This Estimate <Icon name="arrow" className="w-4 h-4" />
+            </LinkButton>
             <p className="text-[11px] text-slate-500 text-center mt-3">
-              Estimates are transparent projections and include detailed architectural layouts.
+              Estimates are indicative and confirmed after a short discovery call.
             </p>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -625,25 +760,20 @@ function VisualizedAutomations() {
   };
 
   return (
-    <section id="live-simulation-sandbox" className="py-24 bg-white text-slate-900">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-xs font-bold tracking-widest text-cyan-600 uppercase mb-3 text-center">
-          Live Flow Visualizer
-        </p>
-        <h2 className="text-4xl font-black text-center mb-4">Visualized Automations</h2>
-        <p className="text-center text-slate-600 max-w-2xl mx-auto mb-14">
-          Watch how our intelligent AI Agent flows capture, filter, trigger,
-          and synchronize business data in real time without human friction.
-        </p>
+    <section id="automations" className="py-20 sm:py-24 bg-slate-50">
+      <Container>
+        <SectionHeader eyebrow="Live Flow Visualizer" title="See Our Automations in Action">
+          Watch how an AI agent captures, qualifies and syncs business data in real
+          time — without manual hand-offs.
+        </SectionHeader>
 
-        <div className="border border-slate-200 rounded-2xl p-8 bg-slate-50 shadow-sm">
-          {/* header row */}
+        <div className="border border-slate-200 rounded-2xl p-5 sm:p-8 bg-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <span className="flex items-center gap-2 text-xs font-bold tracking-wide text-slate-600 uppercase">
-              <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
-              Active Simulation Sandbox
+              <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
+              Simulation Sandbox
             </span>
-            <div className="flex gap-3">
+            <div className="flex gap-2 p-1 bg-slate-100 rounded-lg">
               {Object.entries(AUTOMATION_FLOWS).map(([key, flow]) => (
                 <button
                   key={key}
@@ -651,10 +781,9 @@ function VisualizedAutomations() {
                     setTab(key);
                     setActiveStep(-1);
                   }}
-                  className={`text-xs font-bold tracking-wide rounded-lg px-4 py-2 border transition ${tab === key
-                    ? "border-cyan-400 text-cyan-700 bg-cyan-50"
-                    : "border-slate-300 text-slate-500 bg-white hover:border-slate-400"
-                    }`}
+                  className={`text-xs font-semibold rounded-md px-4 py-2 transition ${
+                    tab === key ? "bg-white text-brand-blue shadow-sm" : "text-slate-500 hover:text-slate-700"
+                  }`}
                 >
                   {flow.tabLabel}
                 </button>
@@ -662,146 +791,43 @@ function VisualizedAutomations() {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 mb-8" />
+          <div className="border-t border-slate-100 mb-8" />
 
-          {/* steps — vertical stack on mobile, horizontal row with arrows from sm up */}
-          <div className="flex flex-col sm:flex-row items-stretch gap-4 sm:gap-0">
+          <div className="flex flex-col md:flex-row items-stretch gap-3 md:gap-0">
             {steps.map((s, i) => (
               <React.Fragment key={s.title}>
                 <div
-                  className={`flex-1 rounded-xl border p-6 text-center bg-white transition-all duration-300 ${activeStep === i
-                    ? "border-cyan-400 bg-cyan-50 shadow-lg shadow-cyan-200 scale-[1.03]"
-                    : "border-slate-200"
-                    }`}
+                  className={`flex-1 rounded-xl border p-5 text-center transition-all duration-300 ${
+                    activeStep === i ? "border-brand-blue bg-blue-50 shadow-lg shadow-blue-500/20 scale-[1.03]" : "border-slate-200 bg-white"
+                  }`}
                 >
-                  <div className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center text-xl mb-4 ${s.color}`}>
-                    {s.icon}
+                  <div className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-4 ${s.color}`}>
+                    <Icon name={s.icon} className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">{s.title}</h3>
+                  <h3 className="font-bold text-sm text-brand-ink mb-1">{s.title}</h3>
                   <p className="text-xs text-slate-500">{s.sub}</p>
                 </div>
 
                 {i < steps.length - 1 && (
-                  <>
-                    {/* downward arrow, mobile only */}
-                    <div className="flex sm:hidden items-center justify-center py-1">
-                      <span className={`text-xl transition-colors ${activeStep === i ? "text-cyan-500" : "text-slate-300"}`}>
-                        ↓
-                      </span>
-                    </div>
-                    {/* rightward arrow, sm and up */}
-                    <div className="hidden sm:flex items-center justify-center px-2 flex-shrink-0">
-                      <span className={`text-xl transition-colors ${activeStep === i ? "text-cyan-500" : "text-slate-300"}`}>
-                        →
-                      </span>
-                    </div>
-                  </>
+                  <div className="flex items-center justify-center md:px-2 flex-shrink-0">
+                    <Icon
+                      name="arrow"
+                      className={`w-5 h-5 rotate-90 md:rotate-0 transition-colors ${activeStep === i ? "text-brand-orange" : "text-slate-300"}`}
+                    />
+                  </div>
                 )}
               </React.Fragment>
             ))}
           </div>
 
-          {/* trigger bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 mt-8 pt-6">
-            <p className="font-mono text-xs text-slate-500">
-              Click trigger simulation to dispatch glowing flow signal package:
-            </p>
-            <GradientButton onClick={handleSimulate} disabled={simulating} className={simulating ? "opacity-70 cursor-wait" : ""}>
-              {simulating ? "DISPATCHING…" : "SIMULATE SIGNAL DISPATCHED ▶"}
-            </GradientButton>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 mt-8 pt-6">
+            <p className="text-sm text-slate-500 text-center sm:text-left">Run the simulation to watch a lead flow through the pipeline.</p>
+            <Button onClick={handleSimulate} disabled={simulating} className="w-full sm:w-auto">
+              {simulating ? "Running…" : "Run Simulation ▶"}
+            </Button>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------
-   Workflow Timeline
---------------------------------------------- */
-
-function WorkflowTimeline() {
-  return (
-    <section id="ai-workflows" className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
-        <div>
-          <p className="text-xs font-bold tracking-widest text-cyan-600 uppercase mb-3">Workflow Blueprint</p>
-          <h2 className="text-4xl font-black text-slate-900 mb-10">Mechanical Execution Timeline</h2>
-
-          <div className="space-y-8">
-            {TIMELINE_STEPS.map((s, i) => (
-              <div key={s.num} className="flex gap-5">
-                <div className="flex flex-col items-center">
-                  <span className="w-9 h-9 rounded-full bg-white border-2 border-cyan-400 text-cyan-600 font-bold text-xs flex items-center justify-center flex-shrink-0">
-                    {s.num}
-                  </span>
-                  {i < TIMELINE_STEPS.length - 1 && <span className="w-px flex-1 bg-slate-300 my-1" />}
-                </div>
-                <div className="pb-2">
-                  <h3 className="font-bold text-slate-900 mb-1">{s.title}</h3>
-                  <p className="text-sm text-slate-600">{s.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-slate-900 text-white rounded-2xl p-10 text-center sticky top-24">
-          <h3 className="font-bold text-xl mb-2">Our Technology Ecosystem</h3>
-          <p className="text-sm text-slate-400 mb-10 max-w-xs mx-auto">
-            We leverage top-tier framework technology patterns to build scalable enterprise apps.
-          </p>
-
-          {/* Orbit visual */}
-          <div className="relative w-64 h-64 mx-auto mb-8">
-            {/* dashed orbit ring */}
-            <div className="absolute inset-0 rounded-full border border-dashed border-slate-700" />
-
-            {/* rotating layer holding the 4 icons */}
-            <div className="absolute inset-0 animate-orbit">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                <div className="animate-orbit-reverse w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-cyan-400 text-lg">
-                  ⚙️
-                </div>
-              </div>
-              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2">
-                <div className="animate-orbit-reverse w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-blue-400 text-lg">
-                  ⬡
-                </div>
-              </div>
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">
-                <div className="animate-orbit-reverse w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-fuchsia-400 text-lg">
-                  ✦
-                </div>
-              </div>
-              <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2">
-                <div className="animate-orbit-reverse w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-cyan-300 text-lg">
-                  ✳
-                </div>
-              </div>
-            </div>
-
-            {/* center icon, stays fixed */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center text-3xl shadow-lg shadow-cyan-500/30">
-                {"</>"}
-              </div>
-            </div>
-          </div>
-
-          {/* tech tags */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {["NEXT.JS 15", "DOCKER", "OPENAI / GEMINI", "TAILWIND CSS"].map((tag) => (
-              <span
-                key={tag}
-                className="text-[11px] font-mono font-semibold tracking-wide text-slate-300 border border-slate-700 rounded-md px-3 py-1.5"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -812,37 +838,39 @@ function WorkflowTimeline() {
 
 function Projects() {
   return (
-    <section id="projects" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionEyebrow>Selected Works</SectionEyebrow>
-        <h2 className="text-4xl font-black text-center text-slate-900 mb-4">Featured Architectures</h2>
-        <p className="text-center text-slate-600 max-w-2xl mx-auto mb-14">
-          Explore premium digital deployments that yielded high user
-          retention rates, operational savings, and digital transformations.
-        </p>
+    <section id="projects" className="py-20 sm:py-24 bg-white">
+      <Container>
+        <SectionHeader eyebrow="Selected Work" title="Featured Projects">
+          Recent deployments that delivered measurable savings and growth for our clients.
+        </SectionHeader>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {PROJECTS.map((p) => (
-            <div key={p.title} className="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
-              <div className="bg-slate-900 text-white p-8">
-                <p className="font-mono text-xs text-emerald-400 mb-6">&gt; status: {p.status}</p>
-                <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
-                  <h3 className="font-bold text-lg">{p.name}</h3>
-                  <p className="text-sm text-slate-400">{p.sub}</p>
+            <div key={p.title} className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl hover:shadow-slate-900/5 transition">
+              <div className="relative bg-gradient-to-br from-brand-navy to-brand-ink text-white p-7 sm:p-8">
+                <div className="absolute right-6 top-6 w-24 h-24 rounded-full bg-brand-blue/30 blur-2xl" />
+                <div className="relative flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-white/10 text-brand-sky flex items-center justify-center shrink-0">
+                    <Icon name={p.icon} className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">{p.name}</h3>
+                    <p className="text-sm text-slate-300">{p.sub}</p>
+                  </div>
                 </div>
               </div>
-              <div className="p-6">
+              <div className="p-6 sm:p-7">
                 <div className="flex items-center justify-between text-xs font-bold mb-3">
-                  <span className="text-cyan-600">{p.tags.join(" / ")}</span>
-                  <span className="text-slate-400">↺ {p.year}</span>
+                  <span className="text-brand-blue">{p.tags.join(" · ")}</span>
+                  <span className="text-slate-400">{p.year}</span>
                 </div>
-                <h3 className="font-bold text-xl text-slate-900 mb-2">{p.title}</h3>
+                <h3 className="font-bold text-xl text-brand-ink mb-2">{p.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{p.desc}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -853,35 +881,30 @@ function Projects() {
 
 function Testimonials() {
   return (
-    <section id="testimonials" className="py-24 bg-white text-slate-900">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-xs font-bold tracking-widest text-cyan-600 uppercase mb-3 text-center">
-          Global Partner Validation
-        </p>
-        <h2 className="text-4xl font-black text-center mb-14">Trust In Action</h2>
+    <section id="testimonials" className="py-20 sm:py-24 bg-slate-50">
+      <Container>
+        <SectionHeader eyebrow="Client Stories" title="Trusted by Growing Teams" />
 
         <div className="grid md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((t) => (
-            <div
-              key={t.name}
-              className="border border-slate-200 rounded-2xl p-7 bg-slate-50 flex flex-col justify-between shadow-sm"
-            >
-              <p className="italic text-slate-600 leading-relaxed mb-8">&quot;{t.quote}&quot;</p>
-              <div className="flex items-center gap-3">
-                <span
-                  className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 ${t.ring}`}
-                >
+            <figure key={t.name} className="border border-slate-200 rounded-2xl p-7 bg-white flex flex-col justify-between shadow-sm">
+              <div>
+                <p className="text-brand-orange text-lg tracking-widest mb-3" aria-label="5 stars">★★★★★</p>
+                <blockquote className="text-slate-600 leading-relaxed mb-8">&ldquo;{t.quote}&rdquo;</blockquote>
+              </div>
+              <figcaption className="flex items-center gap-3">
+                <span className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 ${t.ring}`}>
                   {t.initials}
                 </span>
                 <div>
-                  <p className="font-semibold text-sm text-slate-900">{t.name}</p>
+                  <p className="font-semibold text-sm text-brand-ink">{t.name}</p>
                   <p className="text-xs text-slate-500">{t.title}</p>
                 </div>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -894,31 +917,32 @@ function FAQ() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section id="faq" className="py-24 bg-slate-50">
-      <div className="max-w-3xl mx-auto px-6">
-        <SectionEyebrow>Client Intelligence Hub</SectionEyebrow>
-        <h2 className="text-4xl font-black text-center text-slate-900 mb-4">Frequently Asked Questions</h2>
-        <p className="text-center text-slate-600 mb-14">
-          Clear parameters, technical transparency, and operational protocols decoded.
-        </p>
+    <section id="faq" className="py-20 sm:py-24 bg-white">
+      <div className="max-w-3xl mx-auto px-5 sm:px-6">
+        <SectionHeader eyebrow="Questions" title="Frequently Asked Questions">
+          Straight answers about how we work, build and support.
+        </SectionHeader>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQS.map((f, i) => {
             const isOpen = openIdx === i;
             return (
-              <div key={f.q} className="border border-slate-200 rounded-xl bg-white overflow-hidden">
+              <div key={f.q} className={`border rounded-xl bg-white overflow-hidden transition ${isOpen ? "border-brand-blue/40 shadow-sm" : "border-slate-200"}`}>
                 <button
                   onClick={() => setOpenIdx(isOpen ? -1 : i)}
                   className="w-full flex items-center justify-between gap-4 p-5 text-left"
+                  aria-expanded={isOpen}
                 >
-                  <span className="font-semibold text-slate-900">{f.q}</span>
-                  <span className={`text-xl flex-shrink-0 transition-colors ${isOpen ? "text-fuchsia-500" : "text-cyan-500"}`}>
-                    {isOpen ? "×" : "+"}
+                  <span className="font-semibold text-brand-ink">{f.q}</span>
+                  <span
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-lg flex-shrink-0 transition ${
+                      isOpen ? "bg-brand-orange text-white rotate-45" : "bg-blue-50 text-brand-blue"
+                    }`}
+                  >
+                    +
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">{f.a}</div>
-                )}
+                {isOpen && <div className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">{f.a}</div>}
               </div>
             );
           })}
@@ -929,8 +953,38 @@ function FAQ() {
 }
 
 /* ---------------------------------------------
+   CTA band
+--------------------------------------------- */
+
+function CtaBand() {
+  return (
+    <section className="bg-gradient-to-r from-brand-navy via-brand-blue to-brand-sky">
+      <Container className="py-16 sm:py-20 text-center">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+          Ready to build something intelligent?
+        </h2>
+        <p className="text-blue-100 max-w-2xl mx-auto mb-8">
+          Share your idea and we&rsquo;ll come back with a clear plan, timeline and estimate.
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <LinkButton href="#contact" variant="white" className="w-full sm:w-auto">
+            Start Your Project <Icon name="arrow" className="w-4 h-4" />
+          </LinkButton>
+          <LinkButton href="#pricing" variant="dark" className="w-full sm:w-auto bg-white/10 border-white/30">
+            Get an Instant Estimate
+          </LinkButton>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------------------------------------
    Contact / Consultation form
 --------------------------------------------- */
+
+const INPUT_CLASS =
+  "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-brand-ink placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/30 transition";
 
 function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
@@ -957,82 +1011,97 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-white">
-      <div className="max-w-2xl mx-auto px-6">
-        <div className="border border-slate-200 rounded-2xl p-8 sm:p-10 bg-slate-50">
-          <h2 className="text-2xl font-black text-slate-900 mb-6 text-center">
+    <section id="contact" className="py-20 sm:py-24 bg-slate-50">
+      <Container className="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
+        <div>
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-brand-blue mb-3">Contact Us</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-ink mb-4">
             Start Your Consultation
           </h2>
+          <p className="text-slate-600 mb-8">
+            Tell us a little about your project. A solution architect will review it and
+            get back to you with next steps.
+          </p>
+
+          <ul className="space-y-5">
+            {[
+              { icon: "mail", title: "Share your requirements", desc: "A few lines about your goals, timeline and current tools." },
+              { icon: "users", title: "Discovery call", desc: "We walk through scope, options and any AI opportunities." },
+              { icon: "rocket", title: "Proposal & kickoff", desc: "You receive a clear plan, estimate and delivery timeline." },
+            ].map((s) => (
+              <li key={s.title} className="flex gap-4">
+                <span className="w-11 h-11 rounded-xl bg-white border border-slate-200 text-brand-blue flex items-center justify-center shrink-0 shadow-sm">
+                  <Icon name={s.icon} className="w-5 h-5" />
+                </span>
+                <div>
+                  <p className="font-semibold text-brand-ink">{s.title}</p>
+                  <p className="text-sm text-slate-600">{s.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xl shadow-slate-900/5">
           <form className="space-y-5" onSubmit={handleSubmit}>
-            <div>
-              <label className="block text-xs font-bold tracking-wide text-slate-500 uppercase mb-2">
-                Your Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                placeholder="e.g. Daniel Kumar"
-                required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
-              />
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="contact-name" className="block text-sm font-semibold text-brand-ink mb-2">
+                  Your Name
+                </label>
+                <input id="contact-name" type="text" name="name" placeholder="e.g. Daniel Kumar" required className={INPUT_CLASS} />
+              </div>
+              <div>
+                <label htmlFor="contact-company" className="block text-sm font-semibold text-brand-ink mb-2">
+                  Company / Project Name
+                </label>
+                <input id="contact-company" type="text" name="company" placeholder="e.g. Acme Tech Labs" required className={INPUT_CLASS} />
+              </div>
             </div>
             <div>
-              <label className="block text-xs font-bold tracking-wide text-slate-500 uppercase mb-2">
-                Company / Project Name
+              <label htmlFor="contact-email" className="block text-sm font-semibold text-brand-ink mb-2">
+                Work Email Address
               </label>
-              <input
-                type="text"
-                name="company"
-                placeholder="e.g. Acme Tech Labs"
-                required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
-              />
+              <input id="contact-email" type="email" name="email" placeholder="e.g. daniel@acmetech.io" required className={INPUT_CLASS} />
             </div>
             <div>
-              <label className="block text-xs font-bold tracking-wide text-slate-500 uppercase mb-2">
-                Corporate Email Address
-              </label>
-              <input
-                type="email"
-                name="email"
-                placeholder="e.g. daniel@acmetech.io"
-                required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold tracking-wide text-slate-500 uppercase mb-2">
-                Brief Architecture Overview
+              <label htmlFor="contact-message" className="block text-sm font-semibold text-brand-ink mb-2">
+                Project Overview
               </label>
               <textarea
-                rows="4"
+                id="contact-message"
+                rows="5"
                 name="message"
                 placeholder="Hello, I'd like to book a consultation..."
                 required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                className={INPUT_CLASS}
               />
             </div>
-            <GradientButton type="submit" className="w-full" disabled={status === "sending"}>
-              {status === "sending" ? "SENDING…" : "INITIATE CONSULTATION REQUEST →"}
-            </GradientButton>
+            <Button type="submit" className="w-full py-3.5" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : (
+                <>
+                  Send Consultation Request <Icon name="arrow" className="w-4 h-4" />
+                </>
+              )}
+            </Button>
 
             {status === "sent" && (
-              <p className="text-sm text-emerald-600 text-center font-semibold">
+              <p className="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-3 text-center font-semibold" role="status">
                 ✓ Thanks! Your consultation request has been sent.
               </p>
             )}
             {status === "error" && (
-              <p className="text-sm text-red-600 text-center font-semibold">
+              <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-center font-semibold" role="alert">
                 Something went wrong — please try again or email us directly.
               </p>
             )}
 
             <p className="text-xs text-slate-400 text-center">
-              Leo, our virtual architect, processes all submissions dynamically.
+              Your details are only used to respond to your enquiry.
             </p>
           </form>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -1042,89 +1111,91 @@ function Contact() {
 --------------------------------------------- */
 
 function Footer() {
+  const col = "font-bold text-white mb-4";
+  const link = "text-slate-400 hover:text-brand-sky transition";
+
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+    <footer className="bg-brand-ink text-slate-300 pt-16 pb-8">
+      <Container className="grid sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr] gap-10 mb-12">
         <div>
-          <div className="flex items-center gap-2 font-extrabold text-lg text-white mb-4">
-            <LogoMark className="w-8 h-8 text-lg" /> Teckstan
-          </div>
-          <p className="text-sm text-slate-400 mb-5">
-            Teckstan designs and architects elite multi-tenant enterprise
-            software, automation systems, and high-tech digital transformations.
+          <a href="#home" className="inline-block bg-white rounded-xl px-3 py-2 mb-5" aria-label="Aviskan Technologies home">
+            <img src={LOGO_SRC} alt="Aviskan Technologies" className="h-10 w-auto" />
+          </a>
+          <p className="text-sm text-slate-400 leading-relaxed mb-5">
+            Aviskan Technologies designs and builds AI-powered software, SaaS platforms
+            and automation systems for ambitious businesses.
           </p>
-          <div className="flex gap-4 text-lg">
-            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
-              <img src={FacebookIcon} alt="Facebook" className="w-6 h-6" />
-            </a>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
-              <img src={LinkedinIcon} alt="LinkedIn" className="w-6 h-6" />
-            </a>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
-              <img src={YoutubeIcon} alt="YouTube" className="w-6 h-6" />
-            </a>
+          <div className="flex gap-3">
+            {[
+              { href: "https://www.facebook.com", src: FacebookIcon, alt: "Facebook" },
+              { href: "https://www.linkedin.com", src: LinkedinIcon, alt: "LinkedIn" },
+              { href: "https://www.youtube.com", src: YoutubeIcon, alt: "YouTube" },
+            ].map((s) => (
+              <a
+                key={s.alt}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition"
+              >
+                <img src={s.src} alt={s.alt} className="w-5 h-5 rounded-sm" />
+              </a>
+            ))}
           </div>
         </div>
 
         <div>
-          <h4 className="font-bold text-white text-sm uppercase tracking-wide mb-4">Architectures</h4>
-          <ul className="space-y-2.5 text-sm text-slate-400">
-            {["Website Development", "Custom Enterprise SaaS", "AI Custom Agents & RAG", "WhatsApp Automations", "CRM/ERP Implementations"].map(
-              (item) => (
-                <li key={item}>
-                  <a href="#services" className="hover:text-cyan-400 transition">
-                    {item}
-                  </a>
-                </li>
-              )
-            )}
+          <h4 className={col}>Quick Links</h4>
+          <ul className="space-y-2.5 text-sm">
+            {NAV_LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className={link}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div>
-          <h4 className="font-bold text-white text-sm uppercase tracking-wide mb-4">Ecosystem</h4>
-          <ul className="space-y-2.5 text-sm text-slate-400">
-            <li>
-              <a href="#why-choose-us" className="hover:text-cyan-400 transition">Why Choose Us</a>
-            </li>
-            <li>
-              <a href="#pricing-configurator" className="hover:text-cyan-400 transition">Pricing Configurator</a>
-            </li>
-            <li>
-              <a href="#live-simulation-sandbox" className="hover:text-cyan-400 transition">Live Simulation Sandbox</a>
-            </li>
-            <li>
-              <a href="#projects" className="hover:text-cyan-400 transition">Case Studies</a>
-            </li>
+          <h4 className={col}>Services</h4>
+          <ul className="space-y-2.5 text-sm">
+            {["Website Development", "SaaS Product Engineering", "Generative AI & AI Agents", "WhatsApp Automations", "CRM / ERP Integrations"].map((item) => (
+              <li key={item}>
+                <a href="#services" className={link}>
+                  {item}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div>
-          <h4 className="font-bold text-white text-sm uppercase tracking-wide mb-4">Weekly Intelligence Brief</h4>
+          <h4 className={col}>Stay Updated</h4>
           <p className="text-sm text-slate-400 mb-4">
-            Subscribe to receive tech architecture blueprints and AI execution recipes.
+            Get practical AI and engineering insights in your inbox.
           </p>
           <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
               placeholder="Email address"
-              className="min-w-0 flex-1 rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"
+              aria-label="Email address"
+              className="min-w-0 flex-1 rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-sky"
             />
-            <button className="rounded-lg bg-gradient-to-r from-violet-600 to-cyan-400 px-4 py-2 text-sm font-semibold text-white">
+            <button className="rounded-lg bg-brand-orange hover:bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition">
               Join
             </button>
           </form>
         </div>
-      </div>
+      </Container>
 
-      <div className="max-w-7xl mx-auto px-6 border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-slate-500">
-        <p>© {new Date().getFullYear()} Teckstan. All rights reserved.</p>
+      <Container className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-slate-500">
+        <p>© {new Date().getFullYear()} Aviskan Technologies. All rights reserved.</p>
         <div className="flex gap-6">
-          <span>Privacy Charter</span>
+          <span>Privacy Policy</span>
           <span>Terms of Service</span>
-          <span>SLA Agreement</span>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }
@@ -1135,18 +1206,21 @@ function Footer() {
 
 function App() {
   return (
-    <div className="bg-white text-slate-900">
+    <div className="bg-white text-brand-ink font-sans">
       <Navbar />
-      <Hero />
-      <Services />
-      <WhyUs />
-      <PricingConfigurator />
-      <VisualizedAutomations />
-      <WorkflowTimeline />
-      <Projects />
-      <Testimonials />
-      <FAQ />
-      <Contact />
+      <main>
+        <Hero />
+        <Services />
+        <Ecosystem />
+        <Process />
+        <PricingConfigurator />
+        <VisualizedAutomations />
+        <Projects />
+        <Testimonials />
+        <FAQ />
+        <CtaBand />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );
