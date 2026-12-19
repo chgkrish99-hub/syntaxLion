@@ -99,44 +99,25 @@ const SERVICES = [
   },
 ];
 
-// "Ecosystem Coverage" — technology areas we cover. The last item is the
-// newly added trending AI capability.
+// "Ecosystem Coverage" — platforms we cover; the last item is the trending AI capability.
 const ECOSYSTEM = [
   {
-    name: "Node.js & Scalable Backends",
-    badge: "Core Stack",
-    eng: "API gateways, microservices, event queues and real-time sockets",
-    biz: "Platforms that stay fast as traffic and data grow",
+    name: "Salesforce",
+    badge: "CRM Platform",
+    eng: "Sales & Service Cloud set-up, Apex / LWC development, integrations and data migration",
+    biz: "A single view of every customer and faster sales cycles",
   },
   {
-    name: "React & Next.js",
-    badge: "Core Stack",
-    eng: "SSR / ISR web apps, design systems and headless commerce",
-    biz: "SEO-friendly experiences that load fast and convert",
+    name: "ServiceNow",
+    badge: "IT Workflows",
+    eng: "ITSM / ITOM implementation, custom apps, workflow automation and integrations",
+    biz: "Faster ticket resolution and streamlined IT operations",
   },
   {
     name: "Cyber Security",
     badge: "Assurance",
     eng: "OAuth2 / SSO, encryption, security audits and penetration tests",
     biz: "Enterprise-grade trust and compliance readiness",
-  },
-  {
-    name: "Amazon Web Services",
-    badge: "Cloud",
-    eng: "Serverless, containers, CI/CD and infrastructure as code",
-    biz: "Reliable, cost-efficient cloud operations",
-  },
-  {
-    name: "AI Engine Architecture",
-    badge: "AI",
-    eng: "Python ML services, vector databases and RAG pipelines",
-    biz: "Answers grounded in your own business data",
-  },
-  {
-    name: "Data & Analytics",
-    badge: "Insights",
-    eng: "Data pipelines, BI dashboards and predictive models",
-    biz: "Decisions backed by real-time insight",
   },
   {
     name: "Generative AI & AI Agents",
@@ -542,25 +523,6 @@ function Ecosystem() {
               <p className="text-sm text-slate-600 bg-white border border-slate-200 rounded-lg p-3">{e.biz}</p>
             </div>
           ))}
-
-          {/* call-to-action tile */}
-          <div className="rounded-2xl p-6 flex flex-col bg-gradient-to-br from-brand-blue to-brand-navy text-white">
-            <p className="text-[11px] font-bold tracking-widest uppercase text-sky-200 mb-3">Custom Builds</p>
-            <h3 className="font-bold text-xl mb-3">Need a different stack?</h3>
-            <p className="text-sm text-blue-100 mb-5">
-              We regularly work across new frameworks and platforms. Tell us what you run today.
-            </p>
-            <ul className="space-y-2 text-sm mb-6 flex-1">
-              {["Free scoping call", "Fixed-range estimates", "30-day post-launch support"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Icon name="check" className="w-4 h-4 text-brand-orange" /> {t}
-                </li>
-              ))}
-            </ul>
-            <LinkButton href="#contact" variant="white" className="w-full">
-              Talk to an Expert
-            </LinkButton>
-          </div>
         </div>
       </Container>
     </section>
